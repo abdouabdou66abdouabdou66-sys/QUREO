@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البرمجة والذكاء الاصطناعي - عبدالفتاح عبدالواحد | 2027</title>
+  <style>
+    :root {
+      --navy-dark: #07122b;
+      --navy-mid: #0c1f4a;
+      --blue-primary: #1546b8;
+      --blue-bright: #2563eb;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --green-wa: #22c55e;
+      --green-ok: #16a34a;
+      --green-bg: #dcfce7;
+      --red-err: #dc2626;
+      --red-bg: #fee2e2;
+      --bg-page: #eef3fb;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #dbe4f3;
+      --code-bg: #0b132b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ================= SPLASH SCREEN ================= */
+    #splash-screen {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 35%, #112a66 0%, #07122b 65%, #040a18 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #splash-screen::before {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      border: 1px solid rgba(59, 130, 246, 0.16);
+      pointer-events: none;
+    }
+
+    .brand-badge {
+      width: 210px;
+      height: 210px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, #0d255c, #071330);
+      border: 3px solid #3b82f6;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 30px rgba(37, 99, 235, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      margin-bottom: 26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-badge svg { width: 100%; height: 100%; }
+
+    .splash-title {
+      font-size: clamp(1.4rem, 4vw, 2.15rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+      z-index: 2;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.45);
+    }
+
+    .splash-sub {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      z-index: 2;
+    }
+
+    .year-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      z-index: 2;
+    }
+
+    .year-divider span.line {
+      width: 48px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+    }
+
+    .year-divider span.year {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+    }
+
+    .btn-enter {
+      background: rgba(15, 35, 84, 0.9);
+      color: #fff;
+      border: 2px solid #3b82f6;
+      padding: 14px 44px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+      z-index: 2;
+    }
+
+    .btn-enter:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    /* ================= MAIN APP ================= */
+    #main-app {
+      display: none;
+      padding-bottom: 44px;
+    }
+
+    .top-header {
+      background: linear-gradient(135deg, #07122b 0%, #0f2964 100%);
+      color: #fff;
+      padding: 16px 16px 20px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(7, 18, 43, 0.2);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mini-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: #0a1c47;
+      border: 2px solid #3b82f6;
+      flex-shrink: 0;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .header-titles {
+      text-align: left;
+      flex: 1;
+    }
+
+    .header-titles h1 {
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .header-titles p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .header-year {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 1rem;
+    }
+
+    .header-year::before,
+    .header-year::after {
+      content: "";
+      width: 24px;
+      height: 3px;
+      background: #3b82f6;
+      border-radius: 4px;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .stats-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 8px 18px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #102a6b, #1d4ed8);
+      color: #fff;
+      border-color: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    /* Filters */
+    .type-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      padding: 7px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-pill.active {
+      background: #1546b8;
+      color: #fff;
+      border-color: #1546b8;
+    }
+
+    .filter-row-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .topic-select {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #f8fafc;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid #fecaca;
+      background: #fff5f5;
+      color: #dc2626;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .topic-badge {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .q-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .q-prompt {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .code-display {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      direction: ltr;
+      text-align: left;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin-bottom: 16px;
+      border: 1px solid #1e293b;
+      white-space: pre;
+    }
+
+    /* MCQ Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .option-item:hover:not(.disabled) {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .option-item.selected {
+      border-color: #2563eb;
+      background: #dbeafe;
+    }
+
+    .option-item.correct {
+      border-color: var(--green-ok);
+      background: var(--green-bg);
+    }
+
+    .option-item.wrong {
+      border-color: var(--red-err);
+      background: var(--red-bg);
+    }
+
+    .option-text {
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #0f172a;
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .option-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Code Writing Area */
+    .code-editor {
+      width: 100%;
+      min-height: 135px;
+      background: var(--code-bg);
+      color: #38bdf8;
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      direction: ltr;
+      text-align: left;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      border: 2px solid #1e293b;
+      resize: vertical;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .code-editor:focus { border-color: #3b82f6; }
+
+    .code-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-check {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-run {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .console-box {
+      display: none;
+      background: #090d16;
+      color: #4ade80;
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      direction: ltr;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      border: 1px solid #334155;
+      white-space: pre-wrap;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1.5px solid;
+    }
+
+    .feedback-box.ok {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.err {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .model-code-block {
+      background: #0b132b;
+      color: #f8fafc;
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      direction: ltr;
+      text-align: left;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
+
+    /* Navigation Buttons */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-nav {
+      padding: 10px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .btn-nav.primary {
+      background: #1546b8;
+      color: #fff;
+      border-color: #1546b8;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Quick Index Grid */
+    .index-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .index-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .index-count-badge {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 8px;
+    }
+
+    .idx-btn {
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #1e293b;
+    }
+
+    .idx-btn.current {
+      border-color: #1546b8;
+      box-shadow: 0 0 0 2px rgba(21, 70, 184, 0.25);
+      background: #dbeafe;
+    }
+
+    .idx-btn.done-ok {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+
+    .idx-btn.done-err {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+
+    /* ================= TOFAS EXAM MODE ================= */
+    .exam-intro {
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .exam-pill {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .exam-warning {
+      background: #fef9c3;
+      border: 1.5px solid #fde047;
+      color: #854d0e;
+      padding: 14px;
+      border-radius: 14px;
+      margin: 16px 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Exam Top Bar (40:00 / 39:58 + Counter) */
+    .exam-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #07122b;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .timer-display {
+      font-family: Consolas, Monaco, monospace;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fbbf24;
+    }
+
+    .exam-q-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .btn-finish-exam {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Confirm Modal Overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 18, 43, 0.65);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-tag {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    /* 4 Stat Cards in Exam Results */
+    .result-banner {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .result-sent-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .stats-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .stat-box-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-box-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .val-blue { color: #1546b8; }
+    .val-green { color: #16a34a; }
+    .val-slate { color: #0f172a; }
+    .val-red { color: #dc2626; }
+
+    .review-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .review-item.r-ok { border-right: 5px solid #16a34a; }
+    .review-item.r-err { border-right: 5px solid #dc2626; }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      z-index: 1000;
+      display: none;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 22px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SPLASH SCREEN ================= -->
+  <section id="splash-screen">
+    <div class="brand-badge">
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e40af"/>
+            <stop offset="100%" stop-color="#091638"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="112" r="96" fill="url(#bgGrad)" stroke="#60a5fa" stroke-width="4"/>
+        <rect x="26" y="54" width="32" height="22" rx="6" fill="#facc15" transform="rotate(-12 26 54)"/>
+        <text x="41" y="69" font-family="Arial" font-weight="900" font-size="12" fill="#0f172a" text-anchor="middle">JS</text>
+        <rect x="180" y="54" width="32" height="22" rx="6" fill="#0284c7" transform="rotate(12 180 54)"/>
+        <text x="197" y="69" font-family="Arial" font-weight="900" font-size="12" fill="#fff" text-anchor="middle">AI</text>
+        <rect x="24" y="112" width="30" height="20" rx="6" fill="#2563eb"/>
+        <text x="39" y="126" font-family="Arial" font-weight="900" font-size="10" fill="#fff" text-anchor="middle">C++</text>
+        <rect x="66" y="46" width="14" height="34" rx="7" fill="#38bdf8"/>
+        <rect x="160" y="46" width="14" height="34" rx="7" fill="#38bdf8"/>
+        <path d="M74 52 C74 22, 166 22, 166 52" fill="none" stroke="#60a5fa" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="120" cy="68" r="34" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="108" cy="64" r="6" fill="#0f172a"/>
+        <circle cx="132" cy="64" r="6" fill="#0f172a"/>
+        <circle cx="110" cy="62" r="2" fill="#fff"/>
+        <circle cx="134" cy="62" r="2" fill="#fff"/>
+        <path d="M113 78 Q120 85 127 78" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="86,104 154,104 162,138 78,138" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="120" y="126" font-family="monospace" font-weight="bold" font-size="16" fill="#38bdf8" text-anchor="middle">&lt;/&gt;</text>
+        <rect x="14" y="142" width="212" height="28" rx="14" fill="#07122b" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="120" y="161" font-family="Tahoma, Arial" font-weight="900" font-size="13" fill="#fde047" text-anchor="middle">البرمجة والذكاء الاصطناعي</text>
+        <rect x="34" y="173" width="172" height="24" rx="12" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="120" y="189" font-family="Tahoma, Arial" font-weight="900" font-size="12" fill="#07122b" text-anchor="middle">عبدالفتاح عبدالواحد</text>
+        <rect x="52" y="200" width="136" height="19" rx="9" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="120" y="213" font-family="Arial" font-weight="700" font-size="9.5" fill="#e2e8f0" text-anchor="middle">QUREO • TOFAS • 1st SEC</text>
+      </svg>
+    </div>
+
+    <h1 class="splash-title">البرمجة والذكاء الاصطناعي - عبدالفتاح عبدالواحد</h1>
+    <p class="splash-sub">منصة كريو (Qureo) والتدريب التفاعلي على اختبار TOFAS — الصف الأول الثانوي</p>
+
+    <div class="year-divider">
+      <span class="line"></span>
+      <span class="year">2027</span>
+      <span class="line"></span>
+    </div>
+
+    <button class="btn-enter" onclick="enterApp()">الدخول إلى البرنامج</button>
+  </section>
+
+  <!-- ================= MAIN APP ================= -->
+  <main id="main-app">
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="header-top-row">
+          <div class="mini-logo" onclick="backToSplash()" title="العودة لشاشة البداية">
+            <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="120" cy="112" r="96" fill="#102a6b" stroke="#60a5fa" stroke-width="5"/>
+              <circle cx="120" cy="68" r="34" fill="#f8fafc"/>
+              <circle cx="108" cy="64" r="6" fill="#0f172a"/>
+              <circle cx="132" cy="64" r="6" fill="#0f172a"/>
+              <polygon points="86,104 154,104 162,138 78,138" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+              <text x="120" y="126" font-family="monospace" font-weight="bold" font-size="16" fill="#38bdf8" text-anchor="middle">&lt;/&gt;</text>
+              <rect x="14" y="142" width="212" height="28" rx="14" fill="#07122b" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="120" y="161" font-family="Tahoma, Arial" font-weight="900" font-size="12.5" fill="#fde047" text-anchor="middle">البرمجة والذكاء الاصطناعي</text>
+              <rect x="34" y="173" width="172" height="24" rx="12" fill="#f8fafc"/>
+              <text x="120" y="189" font-family="Tahoma, Arial" font-weight="900" font-size="12" fill="#07122b" text-anchor="middle">عبدالفتاح عبدالواحد</text>
+            </svg>
+          </div>
+          <div class="header-titles">
+            <h1>مراجعة العملي التفاعلية (JavaScript)</h1>
+            <p>البرمجة والذكاء الاصطناعي - عبدالفتاح عبدالواحد</p>
+            <div class="header-year">2027</div>
+          </div>
+        </div>
+
+        <a class="wa-btn" href="https://wa.me/" target="_blank" rel="noopener">
+          <span>💬</span>
+          <span>تواصل معي على واتساب</span>
+        </a>
+
+        <div class="stats-bar" id="stats-bar">
+          تمت الإجابة: 0 / 205 &nbsp;|&nbsp; صحيح: 0
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Mode Switch Card -->
+      <div class="card">
+        <div class="mode-switch">
+          <button class="mode-btn active" id="btn-mode-practice" onclick="switchMode('practice')">وضع المراجعة والتدريب</button>
+          <button class="mode-btn" id="btn-mode-exam" onclick="switchMode('exam')">امتحان TOFAS (20 سؤال • 40 دقيقة)</button>
+        </div>
+
+        <!-- Practice Filters -->
+        <div id="practice-controls">
+          <div class="type-filters">
+            <button class="filter-pill active" data-type="all" onclick="setTypeFilter('all', this)">الكل</button>
+            <button class="filter-pill" data-type="mcq" onclick="setTypeFilter('mcq', this)">اختيار من متعدد</button>
+            <button class="filter-pill" data-type="code" onclick="setTypeFilter('code', this)">كتابة كود</button>
+          </div>
+
+          <div class="filter-row-bottom">
+            <select id="topic-select" class="topic-select" onchange="setTopicFilter(this.value)">
+              <option value="all">جميع المحاور (الكل)</option>
+            </select>
+            <button class="btn-reset" onclick="resetPractice()">إعادة المحاولة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRACTICE SECTION -->
+      <div id="practice-view">
+        <div class="card" id="question-card">
+          <div class="q-header">
+            <span class="topic-badge" id="q-topic">1. الطباعة والتعليقات</span>
+            <span class="q-counter" id="q-counter">سؤال 1 من 205</span>
+          </div>
+
+          <div class="q-prompt" id="q-prompt"></div>
+          <div class="code-display" id="q-code" style="display:none;"></div>
+
+          <!-- MCQ Container -->
+          <div class="options-list" id="mcq-container"></div>
+
+          <!-- Code Writing Container -->
+          <div id="code-container" style="display:none;">
+            <textarea id="code-input" class="code-editor" spellcheck="false" placeholder="اكتب كود JavaScript هنا..."></textarea>
+            <div class="code-actions">
+              <button class="btn-check" onclick="checkCodeAnswer()">تحقق من الإجابة</button>
+              <button class="btn-run" onclick="runUserCode()">▶ تشغيل الكود</button>
+              <button class="btn-clear" onclick="clearCodeEditor()">مسح</button>
+            </div>
+            <div class="console-box" id="console-output"></div>
+          </div>
+
+          <!-- Feedback Box -->
+          <div class="feedback-box" id="feedback-box">
+            <div class="feedback-title" id="feedback-title"></div>
+            <div id="feedback-desc"></div>
+            <div class="model-code-block" id="model-code" style="display:none;"></div>
+          </div>
+
+          <div class="nav-footer">
+            <button class="btn-nav" id="btn-prev" onclick="prevQuestion()">السابق</button>
+            <button class="btn-nav primary" id="btn-next" onclick="nextQuestion()">التالي</button>
+          </div>
+        </div>
+
+        <!-- Quick Index -->
+        <div class="card">
+          <div class="index-header">
+            <h3>فهرس الأسئلة السريع:</h3>
+            <span class="index-count-badge" id="index-badge">205 سؤال</span>
+          </div>
+          <div class="index-grid" id="index-grid"></div>
+        </div>
+      </div>
+
+      <!-- TOFAS EXAM SECTION -->
+      <div id="exam-view" style="display:none;">
+        <!-- Intro -->
+        <div class="card exam-intro" id="exam-intro-card">
+          <div class="exam-pill">TOFAS • نظام الامتحان التجريبي</div>
+          <h2 style="font-size:1.45rem; font-weight:900; margin-bottom:8px;">محاكاة امتحان TOFAS الرسمي</h2>
+          <p style="color:var(--text-muted); max-width:560px; margin:0 auto;">
+            نفس نظام الامتحان: 20 سؤالاً عشوائياً متجدداً مع كل إعادة، ومهلة زمنية 40 دقيقة، مع قائمة مراجعة شاملة قبل التسليم.
+          </p>
+          <div class="exam-warning">
+            ⚠️ بمجرد أن تبدأ، لا يمكنك البدء من جديد. عندما تضغط على زر «البدء»، سيبدأ العد في المهلة الزمنية البالغة «40 دقيقة». هل تريد حقاً أن تبدأ؟
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+            ملاحظة: يُفضّل عدم فتح نوافذ أو تبويبات أخرى أثناء أداء الامتحان.
+          </p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn-check" style="padding:12px 32px; font-size:1rem;" onclick="startTofasExam()">البدء</button>
+            <button class="btn-nav" onclick="switchMode('practice')">الرجوع للمراجعة</button>
+          </div>
+        </div>
+
+        <!-- Active Exam -->
+        <div id="exam-active-card" style="display:none;">
+          <div class="exam-topbar">
+            <div class="timer-display" id="exam-timer">40:00 / 40:00</div>
+            <div class="exam-q-pill" id="exam-top-counter">20 / 1</div>
+          </div>
+
+          <div class="card">
+            <div class="q-header">
+              <span class="topic-badge" id="ex-topic"></span>
+              <span class="q-counter" id="ex-counter"></span>
+            </div>
+            <div class="q-prompt" id="ex-prompt"></div>
+            <div class="code-display" id="ex-code" style="display:none;"></div>
+            <div class="options-list" id="ex-options"></div>
+
+            <div class="nav-footer">
+              <button class="btn-nav" id="ex-prev" onclick="examPrev()">الرجوع</button>
+              <button class="btn-nav primary" id="ex-next" onclick="examNext()">استكمال</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="index-header">
+              <h3>شريط التنقل السريع بين الأسئلة:</h3>
+              <button class="btn-finish-exam" onclick="openConfirmModal()">إنهاء الامتحان</button>
+            </div>
+            <div class="index-grid" id="ex-index-grid"></div>
+          </div>
+        </div>
+
+        <!-- Exam Results -->
+        <div class="card" id="exam-result-card" style="display:none;">
+          <div class="result-banner">
+            <div class="result-sent-pill">تم إرسال الامتحان</div>
+            <h2 style="font-size:1.5rem; font-weight:900;">نتيجة امتحان TOFAS</h2>
+            <p style="color:var(--text-muted); font-size:0.92rem;">تم تسجيل إجاباتك وتصحيحها.</p>
+          </div>
+
+          <div class="stats-grid-4">
+            <div class="stat-box">
+              <div class="stat-box-label">الدرجة النسبية</div>
+              <div class="stat-box-val val-blue" id="res-pct">0%</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">الإجابات الصحيحة</div>
+              <div class="stat-box-val val-green" id="res-correct">20 / 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">تمت الإجابة عليها</div>
+              <div class="stat-box-val val-slate" id="res-answered">20 / 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">لم يُجاب عنها</div>
+              <div class="stat-box-val val-red" id="res-unanswered">20</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+            <button class="btn-nav primary" style="width:100%;" onclick="startTofasExam()">إعادة امتحان جديد (أسئلة عشوائية جديدة)</button>
+            <button class="btn-nav" style="width:100%;" onclick="switchMode('practice')">العودة لوضع المراجعة</button>
+          </div>
+
+          <h3 style="margin-bottom:12px; font-weight:900;">مراجعة تفصيلية للأسئلة العشرين:</h3>
+          <div id="ex-review-list"></div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        إعداد وتصميم: أ/ عبدالفتاح عبدالواحد • منهج البرمجة والذكاء الاصطناعي (منصة Qureo & اختبار TOFAS) — 2027
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-card">
+      <div class="modal-tag">تأكيد إنهاء الامتحان</div>
+      <h3 style="font-size:1.25rem; font-weight:900; margin-bottom:8px;">
+        بمجرد إرسال إجابتك، لا يمكنك البدء من جديد.<br>هل تريد حقاً أن تنتهي؟
+      </h3>
+      <p id="unanswered-warn" style="color:#dc2626; font-weight:800; font-size:0.95rem; margin-bottom:18px;"></p>
+      <div style="display:flex; gap:12px; justify-content:center;">
+        <button class="btn-nav" onclick="closeConfirmModal()">رجوع</button>
+        <button class="btn-finish-exam" style="padding:10px 26px;" onclick="submitTofasExam()">انتهاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toast-msg"></div>
+
+  <script>
+    const TOPICS = ["1. الطباعة والتعليقات", "2. العمليات الحسابية", "3. المتغيرات (Variables)", "4. مراجعة الأساسيات والمتغيرات", "5. الجمل الشرطية (if)", "6. الجمل الشرطية (if / else)", "7. الجمل الشرطية المتعددة (else if)", "8. مراجعة الجمل الشرطية", "9. المعاملات المنطقية (&& / ||)", "10. الحلقات التكرارية (for)", "11. مراجعة المنطق والحلقات", "12. الدوال (Functions)", "13. دوال الرياضيات (Math)", "14. مراجعة الدوال والرياضيات", "15. أنواع البيانات (Data Types)", "16. المصفوفات (Arrays)", "17. مراجعة البيانات والمصفوفات", "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)"];
+    const QUESTIONS = [{"id": 1, "topic": "1. الطباعة والتعليقات", "type": "mcq", "prompt": "اختر البرنامج الصحيح لعرض \"Hello\" في وحدة التحكم:", "code": "", "options": ["log.console(\"Hello\");", "console.logHello;", "console.log(\"Hello\");", "consolelog(\"Hello\")"], "correct": 2, "explanation": "البرنامج الذي يعرض نصاً في وحدة التحكم هو: console.log(\"Hello\");"}, {"id": 2, "topic": "1. الطباعة والتعليقات", "type": "mcq", "prompt": "اختر البرنامج الصحيح لعرض \"JavaScript\" في وحدة التحكم:", "code": "", "options": ["console.log(\"JavaScript\");", "Console.Log(\"JavaScript\");", "print(\"JavaScript\");", "console.write(\"JavaScript\");"], "correct": 0, "explanation": "أمر الطباعة في JavaScript يُكتب بأحرف صغيرة: console.log(\"JavaScript\");"}, {"id": 3, "topic": "1. الطباعة والتعليقات", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "// console.log(\"First\");\nconsole.log(\"Second\");", "options": ["First\nSecond", "Second", "First", "Error"], "correct": 1, "explanation": "السطر الأول يبدأ بـ // فهو تعليق لا يُنفذ، لذا يُطبع Second فقط."}, {"id": 4, "topic": "1. الطباعة والتعليقات", "type": "mcq", "prompt": "أي من الرموز التالية يُستخدم لكتابة تعليق متعدد الأسطر في JavaScript؟", "code": "", "options": ["// ... //", "/* ... */", "<!-- ... -->", "## ... ##"], "correct": 1, "explanation": "يُستخدم /* في بداية التعليق متعدد الأسطر و */ في نهايته."}, {"id": 5, "topic": "1. الطباعة والتعليقات", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "console.log(100);", "options": ["\"100\"", "100", "Error", "لا يطبع شيئاً"], "correct": 1, "explanation": "الأرقام تُكتب داخل console.log بدون علامات تنصيص وتُطبع كما هي: 100."}, {"id": 6, "topic": "1. الطباعة والتعليقات", "type": "mcq", "prompt": "أي سطر برمجي يحتوي على خطأ نحوي (Syntax Error)؟", "code": "", "options": ["console.log(\"Hi\");", "console.log('Hi');", "console.log(Hi);", "// console.log(Hi);"], "correct": 2, "explanation": "النصوص يجب أن توضع بين علامتي تنصيص مزدوجة \"\" أو مفردة ''، وإلا اعتُبرت متغيراً غير معرّف."}, {"id": 7, "topic": "1. الطباعة والتعليقات", "type": "mcq", "prompt": "ما ناتج تنفيذ الكود التالي؟", "code": "/* console.log(\"A\");\nconsole.log(\"B\"); */\nconsole.log(\"C\");", "options": ["A\nB\nC", "C", "A\nC", "B\nC"], "correct": 1, "explanation": "كل ما بين /* و */ يُعد تعليقاً ويتم تجاهله، فيُطبع C فقط."}, {"id": 8, "topic": "1. الطباعة والتعليقات", "type": "mcq", "prompt": "كم سطراً سيظهر في وحدة التحكم عند تشغيل الكود التالي؟", "code": "console.log(\"Line 1\");\nconsole.log(\"Line 2\");\nconsole.log(\"Line 3\");", "options": ["سطر واحد", "سطران", "3 أسطر", "0"], "correct": 2, "explanation": "كل استدعاء لدالة console.log يطبع في سطر مستقل، فيكون الناتج 3 أسطر."}, {"id": 9, "topic": "1. الطباعة والتعليقات", "type": "code", "prompt": "أنشئ برنامجك كما يلي:\n1. اعرض \"Good morning\" في وحدة التحكم.", "starterCode": "", "modelCode": "console.log(\"Good morning\");", "expectedOutput": "Good morning", "requiredPatterns": ["console.log", "Good morning"], "explanation": "البرنامج الذي يعرض \"Good morning\" في وحدة التحكم هو: console.log(\"Good morning\");"}, {"id": 10, "topic": "1. الطباعة والتعليقات", "type": "code", "prompt": "أنشئ برنامجك كما يلي:\n1. اعرض \"Programming\" في وحدة التحكم.", "starterCode": "", "modelCode": "console.log(\"Programming\");", "expectedOutput": "Programming", "requiredPatterns": ["console.log", "Programming"], "explanation": "نستخدم console.log(\"Programming\"); لعرض النص المطلوب."}, {"id": 11, "topic": "1. الطباعة والتعليقات", "type": "code", "prompt": "أنشئ برنامجك كما يلي:\n1. اعرض الرقم 2027 في وحدة التحكم.", "starterCode": "", "modelCode": "console.log(2027);", "expectedOutput": "2027", "requiredPatterns": ["console.log", "2027"], "explanation": "لعرض رقم نكتبه داخل console.log(2027);."}, {"id": 12, "topic": "2. العمليات الحسابية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(15 + 25);", "options": ["1525", "40", "10", "Error"], "correct": 1, "explanation": "جمع العددين 15 + 25 يساوي 40."}, {"id": 13, "topic": "2. العمليات الحسابية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(50 - 18);", "options": ["32", "68", "-32", "42"], "correct": 0, "explanation": "طرح 18 من 50 يساوي 32."}, {"id": 14, "topic": "2. العمليات الحسابية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(7 * 6);", "options": ["13", "42", "49", "36"], "correct": 1, "explanation": "الرمز * هو معامل الضرب، و 7 × 6 = 42."}, {"id": 15, "topic": "2. العمليات الحسابية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(36 / 4);", "options": ["9", "8", "32", "40"], "correct": 0, "explanation": "الرمز / هو معامل القسمة، و 36 ÷ 4 = 9."}, {"id": 16, "topic": "2. العمليات الحسابية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(19 % 5);", "options": ["3", "4", "3.8", "14"], "correct": 1, "explanation": "المعامل % يحسب باقي القسمة: 19 ÷ 5 = 3 والباقي 4."}, {"id": 17, "topic": "2. العمليات الحسابية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(4 + 5 * 3);", "options": ["27", "19", "17", "60"], "correct": 1, "explanation": "الضرب يسبق الجمع: 5 * 3 = 15 ثم 4 + 15 = 19."}, {"id": 18, "topic": "2. العمليات الحسابية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log((4 + 5) * 3);", "options": ["19", "27", "12", "20"], "correct": 1, "explanation": "الأقواس تُنفذ أولاً: (4 + 5) = 9 ثم 9 * 3 = 27."}, {"id": 19, "topic": "2. العمليات الحسابية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(2 ** 4);", "options": ["8", "6", "16", "24"], "correct": 2, "explanation": "المعامل ** يمثل الأس (القوى): 2 أس 4 يساوي 16."}, {"id": 20, "topic": "2. العمليات الحسابية", "type": "code", "prompt": "اكتب برنامجاً يحسب ويطبع ناتج جمع 45 و 55 في وحدة التحكم (لا تكتب 100 مباشرة):", "starterCode": "", "modelCode": "console.log(45 + 55);", "expectedOutput": "100", "requiredPatterns": ["console.log", "45", "+", "55"], "explanation": "نكتب العملية الحسابية داخل console.log(45 + 55);."}, {"id": 21, "topic": "2. العمليات الحسابية", "type": "code", "prompt": "اكتب برنامجاً يحسب ويطبع باقي قسمة 23 على 4 في وحدة التحكم:", "starterCode": "", "modelCode": "console.log(23 % 4);", "expectedOutput": "3", "requiredPatterns": ["console.log", "23", "%", "4"], "explanation": "نستخدم معامل باقي القسمة % هكذا: console.log(23 % 4);."}, {"id": 22, "topic": "2. العمليات الحسابية", "type": "code", "prompt": "اكتب برنامجاً يحسب ويطبع ناتج قسمة 144 على 12 في وحدة التحكم:", "starterCode": "", "modelCode": "console.log(144 / 12);", "expectedOutput": "12", "requiredPatterns": ["console.log", "144", "/", "12"], "explanation": "نستخدم معامل القسمة / هكذا: console.log(144 / 12);."}, {"id": 23, "topic": "3. المتغيرات (Variables)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let price = 80;\nconsole.log(price);", "options": ["price", "80", "\"price\"", "undefined"], "correct": 1, "explanation": "يطبع البرنامج قيمة المتغير price وهي 80."}, {"id": 24, "topic": "3. المتغيرات (Variables)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let num = 12;\nnum = 20;\nconsole.log(num);", "options": ["12", "20", "32", "Error"], "correct": 1, "explanation": "تم تحديث قيمة المتغير num من 12 إلى 20."}, {"id": 25, "topic": "3. المتغيرات (Variables)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = 7;\nx = x + 3;\nconsole.log(x);", "options": ["7", "3", "10", "73"], "correct": 2, "explanation": "تُجمع 3 على القيمة القديمة لـ x (7) فتصبح 10."}, {"id": 26, "topic": "3. المتغيرات (Variables)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let a = 10;\nlet b = 4;\nconsole.log(a * b);", "options": ["14", "6", "40", "104"], "correct": 2, "explanation": "حاصل ضرب قيمة a (10) في b (4) هو 40."}, {"id": 27, "topic": "3. المتغيرات (Variables)", "type": "mcq", "prompt": "ماذا يحدث عند تشغيل الكود التالي؟", "code": "const pi = 3.14;\npi = 3.15;\nconsole.log(pi);", "options": ["3.15", "3.14", "حدث خطأ (TypeError)", "undefined"], "correct": 2, "explanation": "المتغير المعرّف بـ const هو ثابت لا يمكن إعادة إسناد قيمة جديدة له."}, {"id": 28, "topic": "3. المتغيرات (Variables)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let score = 50;\nscore += 25;\nconsole.log(score);", "options": ["50", "25", "75", "5025"], "correct": 2, "explanation": "المعامل += يضيف 25 إلى score فتصبح 75."}, {"id": 29, "topic": "3. المتغيرات (Variables)", "type": "mcq", "prompt": "أي اسم متغير مما يلي غير صحيح في لغة JavaScript؟", "code": "", "options": ["userName", "_count", "2ndPlace", "$total"], "correct": 2, "explanation": "لا يجوز أن يبدأ اسم المتغير برقم في JavaScript مثل 2ndPlace."}, {"id": 30, "topic": "3. المتغيرات (Variables)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let first = \"Hello\";\nlet second = \"World\";\nconsole.log(first + \" \" + second);", "options": ["HelloWorld", "Hello World", "first second", "Error"], "correct": 1, "explanation": "يتم دمج النصين مع مسافة بينهما ليصبح الناتج Hello World."}, {"id": 31, "topic": "3. المتغيرات (Variables)", "type": "code", "prompt": "عرّف متغيراً باسم age وأسند له القيمة 16 ثم اطبعه في وحدة التحكم:", "starterCode": "", "modelCode": "let age = 16;\nconsole.log(age);", "expectedOutput": "16", "requiredPatterns": ["age", "16", "console.log"], "explanation": "نعرّف المتغير بـ let age = 16; ثم نطبعه بـ console.log(age);."}, {"id": 32, "topic": "3. المتغيرات (Variables)", "type": "code", "prompt": "عرّف ثابتاً باسم country وأسند له النص \"Egypt\" ثم اطبعه في وحدة التحكم:", "starterCode": "", "modelCode": "const country = \"Egypt\";\nconsole.log(country);", "expectedOutput": "Egypt", "requiredPatterns": ["const", "country", "Egypt", "console.log"], "explanation": "نستخدم const country = \"Egypt\"; ثم console.log(country);."}, {"id": 33, "topic": "3. المتغيرات (Variables)", "type": "code", "prompt": "لديك المتغير x = 15، زِد قيمته بمقدار 10 ثم اطبع الناتج:", "starterCode": "let x = 15;\n", "modelCode": "let x = 15;\nx = x + 10;\nconsole.log(x);", "expectedOutput": "25", "requiredPatterns": ["x", "10", "console.log"], "explanation": "نكتب x = x + 10; (أو x += 10;) ثم console.log(x);."}, {"id": 34, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "mcq", "prompt": "اختر البرنامج الصحيح الذي يجعل الحاسوب يحسب 5 + 7 ويُخرج نتيجة العملية الحسابية على console:", "code": "", "options": ["console.log(\"5\" + \"7\");", "console.log(5 + 7);", "console.log(\"5\" + 7);", "console.log(\"5 + 7\");"], "correct": 1, "explanation": "البرنامج الذي يُخرج ناتج العملية الحسابية على console هو: console.log(5 + 7);."}, {"id": 35, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "mcq", "prompt": "اختر الرمز الصحيح للضرب المستخدم في البرنامج:", "code": "", "options": ["*", "/", "-", "+"], "correct": 0, "explanation": "يُستخدم رمز النجمة * لعملية الضرب في البرمجة."}, {"id": 36, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let n = 9;\nn--;\nconsole.log(n);", "options": ["9", "8", "10", "7"], "correct": 1, "explanation": "المعامل -- ينقص قيمة المتغير بمقدار 1 فتصبح 8."}, {"id": 37, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = 20;\nx -= 6;\nconsole.log(x);", "options": ["26", "14", "6", "20"], "correct": 1, "explanation": "المعامل -= يطرح 6 من 20 ليصبح الناتج 14."}, {"id": 38, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let a = 3;\nlet b = a;\na = 10;\nconsole.log(b);", "options": ["10", "3", "13", "undefined"], "correct": 1, "explanation": "تم نسخ القيمة 3 إلى المتغير b قبل تغيير قيمة a، لذا تظل b تساوي 3."}, {"id": 39, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(\"10\" + 5);", "options": ["15", "105", "5", "Error"], "correct": 1, "explanation": "عند جمع نص مع رقم يتحول الرقم لنص ويتم الدمج: \"105\"."}, {"id": 40, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let k = 4;\nk *= 5;\nconsole.log(k);", "options": ["9", "20", "1", "45"], "correct": 1, "explanation": "المعامل *= يضرب k في 5 فتصبح 20."}, {"id": 41, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "mcq", "prompt": "ما ناتج تنفيذ الكود التالي؟", "code": "let msg = \"Qureo\";\nmsg = msg + \" 2027\";\nconsole.log(msg);", "options": ["Qureo", "2027", "Qureo 2027", "Error"], "correct": 2, "explanation": "يُدمج النص \" 2027\" مع \"Qureo\" ليُطبع Qureo 2027."}, {"id": 42, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "code", "prompt": "عرّف متغيرين a = 8 و b = 12 ثم اطبع مجموعهما في وحدة التحكم:", "starterCode": "", "modelCode": "let a = 8;\nlet b = 12;\nconsole.log(a + b);", "expectedOutput": "20", "requiredPatterns": ["a", "b", "+", "console.log"], "explanation": "نجمع المتغيرين داخل console.log(a + b);."}, {"id": 43, "topic": "4. مراجعة الأساسيات والمتغيرات", "type": "code", "prompt": "لديك المتغير total = 50، اضرب قيمته في 3 ثم اطبعه:", "starterCode": "let total = 50;\n", "modelCode": "let total = 50;\ntotal = total * 3;\nconsole.log(total);", "expectedOutput": "150", "requiredPatterns": ["total", "*", "3", "console.log"], "explanation": "نضرب total في 3 ثم نطبعه بـ console.log(total);."}, {"id": 44, "topic": "5. الجمل الشرطية (if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let temp = 35;\nif (temp > 30) {\n  console.log(\"Hot\");\n}", "options": ["Hot", "35", "لا يطبع شيئاً", "Cold"], "correct": 0, "explanation": "الشرط 35 > 30 صحيح، فيُنفذ ما بداخل القوسين ويُطبع Hot."}, {"id": 45, "topic": "5. الجمل الشرطية (if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let score = 45;\nif (score >= 50) {\n  console.log(\"Success\");\n}\nconsole.log(\"Done\");", "options": ["Success\nDone", "Done", "Success", "لا يطبع شيئاً"], "correct": 1, "explanation": "الشرط score >= 50 غير محقق، فيتجاوز كتلة if ويطبع Done فقط."}, {"id": 46, "topic": "5. الجمل الشرطية (if)", "type": "mcq", "prompt": "أي معامل يُستخدم لاختبار \"أكبر من أو يساوي\"؟", "code": "", "options": ["=>", ">=", "==", "=<"], "correct": 1, "explanation": "المعامل >= يعني أكبر من أو يساوي."}, {"id": 47, "topic": "5. الجمل الشرطية (if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let level = 5;\nif (level === 5) {\n  console.log(\"Max Level\");\n}", "options": ["Max Level", "5", "true", "لا يطبع شيئاً"], "correct": 0, "explanation": "قيمة level تساوي 5 تماماً، فيُطبع Max Level."}, {"id": 48, "topic": "5. الجمل الشرطية (if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let n = 10;\nif (n < 10) {\n  console.log(\"Small\");\n}", "options": ["Small", "10", "لا يطبع شيئاً", "Error"], "correct": 2, "explanation": "10 ليست أصغر من 10، لذا الشرط خطأ ولا يطبع شيئاً."}, {"id": 49, "topic": "5. الجمل الشرطية (if)", "type": "mcq", "prompt": "ما ناتج تنفيذ الكود التالي؟", "code": "let pass = \"1234\";\nif (pass !== \"0000\") {\n  console.log(\"Changed\");\n}", "options": ["Changed", "1234", "لا يطبع شيئاً", "false"], "correct": 0, "explanation": "المعامل !== يعني لا يساوي؛ وبما أن pass لا تساوي \"0000\" يُطبع Changed."}, {"id": 50, "topic": "5. الجمل الشرطية (if)", "type": "mcq", "prompt": "كم جملة console.log ستُنفذ في الكود التالي؟", "code": "let x = 20;\nif (x > 10) {\n  console.log(\"A\");\n  console.log(\"B\");\n}", "options": ["واحدة", "اثنتان", "صفر", "ثلاث"], "correct": 1, "explanation": "بما أن الشرط صحيح، تُنفذ جميع الأوامر داخل كتلة if وهي جملتان."}, {"id": 51, "topic": "5. الجمل الشرطية (if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let isReady = true;\nif (isReady) {\n  console.log(\"Go\");\n}", "options": ["Go", "true", "لا يطبع شيئاً", "Error"], "correct": 0, "explanation": "المتغير isReady قيمته المنطقية true لذا يتحقق الشرط ويُطبع Go."}, {"id": 52, "topic": "5. الجمل الشرطية (if)", "type": "code", "prompt": "أكمل الكود بحيث يطبع \"Adult\" إذا كان age أكبر من أو يساوي 18:", "starterCode": "let age = 20;\n", "modelCode": "let age = 20;\nif (age >= 18) {\n  console.log(\"Adult\");\n}", "expectedOutput": "Adult", "requiredPatterns": ["if", "age", "18", "Adult"], "explanation": "نكتب الشرط if (age >= 18) { console.log(\"Adult\"); }."}, {"id": 53, "topic": "5. الجمل الشرطية (if)", "type": "code", "prompt": "أكمل الكود بحيث يطبع \"Free\" إذا كان price يساوي 0:", "starterCode": "let price = 0;\n", "modelCode": "let price = 0;\nif (price === 0) {\n  console.log(\"Free\");\n}", "expectedOutput": "Free", "requiredPatterns": ["if", "price", "0", "Free"], "explanation": "نختبر المساواة بـ === ثم نطبع \"Free\"."}, {"id": 54, "topic": "6. الجمل الشرطية (if / else)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let num = 14;\nif (num % 2 === 0) {\n  console.log(\"Even\");\n} else {\n  console.log(\"Odd\");\n}", "options": ["Even", "Odd", "14", "0"], "correct": 0, "explanation": "14 يقبل القسمة على 2 بدون باقٍ، لذا يُطبع Even."}, {"id": 55, "topic": "6. الجمل الشرطية (if / else)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let balance = 100;\nlet cost = 150;\nif (balance >= cost) {\n  console.log(\"OK\");\n} else {\n  console.log(\"Low\");\n}", "options": ["OK", "Low", "100", "150"], "correct": 1, "explanation": "100 ليست أكبر من أو تساوي 150، فينتقل لفرع else ويطبع Low."}, {"id": 56, "topic": "6. الجمل الشرطية (if / else)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let rain = false;\nif (rain) {\n  console.log(\"Umbrella\");\n} else {\n  console.log(\"Sunny\");\n}", "options": ["Umbrella", "Sunny", "false", "Error"], "correct": 1, "explanation": "قيمة rain هي false فينفذ البرنامج كتلة else ويطبع Sunny."}, {"id": 57, "topic": "6. الجمل الشرطية (if / else)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let speed = 90;\nif (speed > 80) {\n  console.log(\"Fast\");\n} else {\n  console.log(\"Normal\");\n}", "options": ["Fast", "Normal", "90", "80"], "correct": 0, "explanation": "السرعة 90 أكبر من 80، فيتحقق الشرط ويطبع Fast."}, {"id": 58, "topic": "6. الجمل الشرطية (if / else)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let a = 5;\nlet b = 5;\nif (a > b) {\n  console.log(\"A\");\n} else {\n  console.log(\"B\");\n}", "options": ["A", "B", "5", "لا يطبع شيئاً"], "correct": 1, "explanation": "5 ليست أكبر من 5، لذا يُنفذ فرع else ويطبع B."}, {"id": 59, "topic": "6. الجمل الشرطية (if / else)", "type": "mcq", "prompt": "متى يتم تنفيذ الأوامر الموجودة داخل كتلة else؟", "code": "", "options": ["دائماً", "عندما يكون شرط if صحيحاً", "عندما يكون شرط if خطأ", "قبل تنفيذ if"], "correct": 2, "explanation": "كتلة else تُنفذ فقط عندما تكون نتيجة شرط if هي false."}, {"id": 60, "topic": "6. الجمل الشرطية (if / else)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let score = 49;\nif (score >= 50) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Fail\");\n}", "options": ["Pass", "Fail", "49", "50"], "correct": 1, "explanation": "49 أقل من 50، لذا يُطبع Fail."}, {"id": 61, "topic": "6. الجمل الشرطية (if / else)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = -3;\nif (x >= 0) {\n  console.log(\"Positive\");\n} else {\n  console.log(\"Negative\");\n}", "options": ["Positive", "Negative", "-3", "0"], "correct": 1, "explanation": "-3 أصغر من الصفر، فيُطبع Negative."}, {"id": 62, "topic": "6. الجمل الشرطية (if / else)", "type": "code", "prompt": "أكمل البرنامج ليطبع \"Even\" إذا كان n زوجياً، وإلا يطبع \"Odd\":", "starterCode": "let n = 9;\n", "modelCode": "let n = 9;\nif (n % 2 === 0) {\n  console.log(\"Even\");\n} else {\n  console.log(\"Odd\");\n}", "expectedOutput": "Odd", "requiredPatterns": ["if", "else", "%", "Even", "Odd"], "explanation": "نختبر n % 2 === 0 لطباعة Even و else لطباعة Odd."}, {"id": 63, "topic": "6. الجمل الشرطية (if / else)", "type": "code", "prompt": "أكمل البرنامج ليطبع \"Open\" إذا كانت hour أقل من 22، وإلا يطبع \"Closed\":", "starterCode": "let hour = 23;\n", "modelCode": "let hour = 23;\nif (hour < 22) {\n  console.log(\"Open\");\n} else {\n  console.log(\"Closed\");\n}", "expectedOutput": "Closed", "requiredPatterns": ["if", "else", "22", "Open", "Closed"], "explanation": "نستخدم if (hour < 22) لطباعة Open و else لطباعة Closed."}, {"id": 64, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let score = 92;\nif (score == 100) {\n  console.log(\"Perfect score\");\n} else if (score >= 80) {\n  console.log(\"So close\");\n} else if (score >= 60) {\n  console.log(\"Pass\");\n}", "options": ["Pass", "So close", "لا يوجد ناتج", "Perfect score"], "correct": 1, "explanation": "92 لا تساوي 100، لكنها أكبر من أو تساوي 80، لذا يطبع So close."}, {"id": 65, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let temp = 15;\nif (temp >= 30) {\n  console.log(\"Hot\");\n} else if (temp >= 20) {\n  console.log(\"Warm\");\n} else {\n  console.log(\"Cold\");\n}", "options": ["Hot", "Warm", "Cold", "15"], "correct": 2, "explanation": "15 أقل من 30 وأقل من 20، فينفذ else ويطبع Cold."}, {"id": 66, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let n = 0;\nif (n > 0) {\n  console.log(\"+\");\n} else if (n < 0) {\n  console.log(\"-\");\n} else {\n  console.log(\"0\");\n}", "options": ["+", "-", "0", "Error"], "correct": 2, "explanation": "n تساوي صفر، فلا يتحقق الشرط الأول ولا الثاني، فيطبع \"0\"."}, {"id": 67, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let rank = 2;\nif (rank === 1) {\n  console.log(\"Gold\");\n} else if (rank === 2) {\n  console.log(\"Silver\");\n} else if (rank === 3) {\n  console.log(\"Bronze\");\n}", "options": ["Gold", "Silver", "Bronze", "2"], "correct": 1, "explanation": "قيمة rank هي 2 فيتحقق الشرط الثاني ويطبع Silver."}, {"id": 68, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "mcq", "prompt": "كم فرعاً يُنفذ في سلسلة if / else if / else المترابطة؟", "code": "", "options": ["جميع الفروع الصحيحة", "فرع واحد فقط هو أول شرط يتحقق", "الفرع الأخير دائماً", "فرعان"], "correct": 1, "explanation": "بمجرد تحقق أول شرط، يتم تنفيذ كتلته وتجاهل باقي السلسلة."}, {"id": 69, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let mark = 75;\nif (mark >= 85) {\n  console.log(\"A\");\n} else if (mark >= 75) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}", "options": ["A", "B", "C", "75"], "correct": 1, "explanation": "mark تساوي 75 والشرط الثاني mark >= 75 محقق فيطبع B."}, {"id": 70, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let light = \"Yellow\";\nif (light === \"Red\") {\n  console.log(\"Stop\");\n} else if (light === \"Yellow\") {\n  console.log(\"Wait\");\n} else {\n  console.log(\"Go\");\n}", "options": ["Stop", "Wait", "Go", "Yellow"], "correct": 1, "explanation": "قيمة light هي Yellow فيطبع Wait."}, {"id": 71, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = 50;\nif (x > 100) {\n  console.log(\"1\");\n} else if (x > 20) {\n  console.log(\"2\");\n} else if (x > 10) {\n  console.log(\"3\");\n}", "options": ["1", "2", "3", "2\n3"], "correct": 1, "explanation": "أول شرط يتحقق هو x > 20 فيطبع \"2\" ويتوقف عن فحص الباقي."}, {"id": 72, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "code", "prompt": "أكمل البرنامج: إذا كان x > 0 اطبع \"Pos\"، وإذا كان x < 0 اطبع \"Neg\"، وإلا اطبع \"Zero\":", "starterCode": "let x = -5;\n", "modelCode": "let x = -5;\nif (x > 0) {\n  console.log(\"Pos\");\n} else if (x < 0) {\n  console.log(\"Neg\");\n} else {\n  console.log(\"Zero\");\n}", "expectedOutput": "Neg", "requiredPatterns": ["if", "else if", "else", "Pos", "Neg", "Zero"], "explanation": "نستخدم if / else if / else لاختبار الحالات الثلاث."}, {"id": 73, "topic": "7. الجمل الشرطية المتعددة (else if)", "type": "code", "prompt": "أكمل البرنامج: إذا كانت grade >= 90 اطبع \"A\"، وإذا كانت >= 70 اطبع \"B\"، وإلا اطبع \"C\":", "starterCode": "let grade = 85;\n", "modelCode": "let grade = 85;\nif (grade >= 90) {\n  console.log(\"A\");\n} else if (grade >= 70) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}", "expectedOutput": "B", "requiredPatterns": ["if", "else if", "else", "90", "70"], "explanation": "نرتب الشروط من الأكبر للأصغر باستخدام else if."}, {"id": 74, "topic": "8. مراجعة الجمل الشرطية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let a = 12;\nlet b = 15;\nif (a + b === 27) {\n  console.log(\"Correct\");\n} else {\n  console.log(\"Wrong\");\n}", "options": ["Correct", "Wrong", "27", "1215"], "correct": 0, "explanation": "مجموع 12 + 15 يساوي 27، فالشرط صحيح ويطبع Correct."}, {"id": 75, "topic": "8. مراجعة الجمل الشرطية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let score = 60;\nif (score > 60) {\n  console.log(\"Above\");\n} else {\n  console.log(\"Not Above\");\n}", "options": ["Above", "Not Above", "60", "Error"], "correct": 1, "explanation": "60 ليست أكبر تماماً من 60، فينفذ else ويطبع Not Above."}, {"id": 76, "topic": "8. مراجعة الجمل الشرطية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let word = \"AI\";\nif (word === \"ai\") {\n  console.log(\"Match\");\n} else {\n  console.log(\"Different\");\n}", "options": ["Match", "Different", "AI", "true"], "correct": 1, "explanation": "JavaScript حساسة لحالة الأحرف؛ \"AI\" تختلف عن \"ai\" لذا يطبع Different."}, {"id": 77, "topic": "8. مراجعة الجمل الشرطية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let points = 10;\nif (points >= 10) {\n  points = points + 5;\n}\nconsole.log(points);", "options": ["10", "15", "5", "25"], "correct": 1, "explanation": "الشرط محقق فتُضاف 5 إلى points ليطبع 15."}, {"id": 78, "topic": "8. مراجعة الجمل الشرطية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let points = 8;\nif (points >= 10) {\n  points = points + 5;\n}\nconsole.log(points);", "options": ["8", "13", "10", "5"], "correct": 0, "explanation": "الشرط غير محقق فلا تتغير قيمة points وتُطبع 8."}, {"id": 79, "topic": "8. مراجعة الجمل الشرطية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let n = 25;\nif (n % 5 === 0) {\n  console.log(\"Multiple of 5\");\n} else {\n  console.log(\"No\");\n}", "options": ["Multiple of 5", "No", "5", "0"], "correct": 0, "explanation": "25 تقبل القسمة على 5 بدون باقٍ، فيطبع Multiple of 5."}, {"id": 80, "topic": "8. مراجعة الجمل الشرطية", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = 3;\nif (x === 1) {\n  console.log(\"One\");\n} else if (x === 2) {\n  console.log(\"Two\");\n}", "options": ["One", "Two", "لا يطبع شيئاً", "3"], "correct": 2, "explanation": "لا يوجد فرع else ولم يتحقق أي شرط، فلا يُطبع شيء."}, {"id": 81, "topic": "8. مراجعة الجمل الشرطية", "type": "mcq", "prompt": "ما الخطأ في الجملة الشرطية التالية: if (x = 5) { ... }؟", "code": "", "options": ["استخدام = للإسناد بدلاً من === للمقارنة", "نسيان الفاصلة المنقوطة", "استخدام أقواس دائرية", "لا يوجد خطأ"], "correct": 0, "explanation": "العلامة = تُستخدم لإسناد القيمة، أما المقارنة فتتطلب === أو ==."}, {"id": 82, "topic": "8. مراجعة الجمل الشرطية", "type": "code", "prompt": "اكتب شرطاً يختبر إذا كان المتغير num يقبل القسمة على 3 فيطبع \"Divisible\"، وإلا يطبع \"Not\":", "starterCode": "let num = 18;\n", "modelCode": "let num = 18;\nif (num % 3 === 0) {\n  console.log(\"Divisible\");\n} else {\n  console.log(\"Not\");\n}", "expectedOutput": "Divisible", "requiredPatterns": ["if", "else", "%", "3", "Divisible", "Not"], "explanation": "نستخدم num % 3 === 0 لاختبار قابلية القسمة على 3."}, {"id": 83, "topic": "8. مراجعة الجمل الشرطية", "type": "code", "prompt": "اكتب برنامجاً يقارن بين x = 40 و y = 25 ويطبع القيمة الأكبر:", "starterCode": "let x = 40;\nlet y = 25;\n", "modelCode": "let x = 40;\nlet y = 25;\nif (x > y) {\n  console.log(x);\n} else {\n  console.log(y);\n}", "expectedOutput": "40", "requiredPatterns": ["if", "x", "y", "console.log"], "explanation": "نقارن if (x > y) ونطبع المتغير الأكبر."}, {"id": 84, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let age = 20;\nlet hasID = true;\nif (age >= 18 && hasID) {\n  console.log(\"Allowed\");\n} else {\n  console.log(\"Denied\");\n}", "options": ["Allowed", "Denied", "true", "20"], "correct": 0, "explanation": "كلا الشرطين محقق مع المعامل && (و)، فيُطبع Allowed."}, {"id": 85, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let age = 16;\nlet hasID = true;\nif (age >= 18 && hasID) {\n  console.log(\"Allowed\");\n} else {\n  console.log(\"Denied\");\n}", "options": ["Allowed", "Denied", "false", "16"], "correct": 1, "explanation": "الشرط الأول age >= 18 غير محقق، ومع && يجب تحقق الشرطين معاً، فيطبع Denied."}, {"id": 86, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let isAdmin = false;\nlet isEditor = true;\nif (isAdmin || isEditor) {\n  console.log(\"Access\");\n} else {\n  console.log(\"No Access\");\n}", "options": ["Access", "No Access", "false", "true"], "correct": 0, "explanation": "المعامل || (أو) يكفي فيه تحقق شرط واحد على الأقل، فيطبع Access."}, {"id": 87, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = 15;\nif (x >= 10 && x <= 20) {\n  console.log(\"In Range\");\n} else {\n  console.log(\"Out\");\n}", "options": ["In Range", "Out", "15", "Error"], "correct": 0, "explanation": "العدد 15 يقع بين 10 و 20، فكلا الشرطين صحيح ويطبع In Range."}, {"id": 88, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let open = false;\nif (!open) {\n  console.log(\"Closed\");\n}", "options": ["Closed", "false", "true", "لا يطبع شيئاً"], "correct": 0, "explanation": "المعامل ! يعكس القيمة المنطقية: !false تصبح true فيطبع Closed."}, {"id": 89, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let a = 4;\nlet b = 9;\nif (a > 5 || b > 10) {\n  console.log(\"Yes\");\n} else {\n  console.log(\"No\");\n}", "options": ["Yes", "No", "true", "false"], "correct": 1, "explanation": "كلا الشرطين غير محقق (4 ليست > 5 و 9 ليست > 10)، فيطبع No."}, {"id": 90, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "mcq", "prompt": "متى يُعطي التعبير (A && B) نتيجة true؟", "code": "", "options": ["عندما يكون A صحيحاً فقط", "عندما يكون B صحيحاً فقط", "عندما يكون كل من A و B صحيحين معاً", "عندما يكون كلاهما خطأ"], "correct": 2, "explanation": "معامل الربط المنطقي AND (&&) يتطلب أن يكون الطرفان true."}, {"id": 91, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let score = 95;\nlet absent = 0;\nif (score >= 90 && absent === 0) {\n  console.log(\"Honor\");\n}", "options": ["Honor", "95", "0", "لا يطبع شيئاً"], "correct": 0, "explanation": "الدرجة >= 90 والغياب === 0، فيتحقق الشرطان ويطبع Honor."}, {"id": 92, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "code", "prompt": "أكمل الكود ليطبع \"Valid\" إذا كان n أكبر من 0 وأصغر من 100 معاً (باستخدام &&):", "starterCode": "let n = 45;\n", "modelCode": "let n = 45;\nif (n > 0 && n < 100) {\n  console.log(\"Valid\");\n}", "expectedOutput": "Valid", "requiredPatterns": ["&&", "0", "100", "Valid"], "explanation": "نربط الشرطين بالمعامل المنطقي && داخل جملة if."}, {"id": 93, "topic": "9. المعاملات المنطقية (&& / ||)", "type": "code", "prompt": "أكمل الكود ليطبع \"Weekend\" إذا كان day يساوي \"Fri\" أو \"Sat\" (باستخدام ||):", "starterCode": "let day = \"Sat\";\n", "modelCode": "let day = \"Sat\";\nif (day === \"Fri\" || day === \"Sat\") {\n  console.log(\"Weekend\");\n}", "expectedOutput": "Weekend", "requiredPatterns": ["||", "Fri", "Sat", "Weekend"], "explanation": "نستخدم || للتحقق من أحد اليومين."}, {"id": 94, "topic": "10. الحلقات التكرارية (for)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}", "options": ["1\n2\n3", "0\n1\n2", "1\n2", "1\n2\n3\n4"], "correct": 0, "explanation": "يبدأ العداد من 1 ويتوقف عند 3 فيطبع 1 ثم 2 ثم 3."}, {"id": 95, "topic": "10. الحلقات التكرارية (for)", "type": "mcq", "prompt": "كم مرة ستُطبع كلمة \"Star\" في البرنامج التالي؟", "code": "for (let i = 0; i < 5; i++) {\n  console.log(\"Star\");\n}", "options": ["4 مرات", "5 مرات", "6 مرات", "0"], "correct": 1, "explanation": "القيم هي 0, 1, 2, 3, 4 وعددها 5 مرات."}, {"id": 96, "topic": "10. الحلقات التكرارية (for)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "for (let i = 2; i <= 6; i += 2) {\n  console.log(i);\n}", "options": ["2\n4\n6", "2\n3\n4\n5\n6", "2\n4", "0\n2\n4\n6"], "correct": 0, "explanation": "يزيد العداد بمقدار 2 في كل دورة: 2 ثم 4 ثم 6."}, {"id": 97, "topic": "10. الحلقات التكرارية (for)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "for (let i = 3; i >= 1; i--) {\n  console.log(i);\n}", "options": ["1\n2\n3", "3\n2\n1", "3\n2", "3\n2\n1\n0"], "correct": 1, "explanation": "حلقة تنازلية تبدأ من 3 وتنقص 1 حتى تصل إلى 1."}, {"id": 98, "topic": "10. الحلقات التكرارية (for)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let sum = 0;\nfor (let i = 1; i <= 4; i++) {\n  sum += i;\n}\nconsole.log(sum);", "options": ["4", "10", "6", "15"], "correct": 1, "explanation": "تجمع الحلقة الأعداد 1 + 2 + 3 + 4 = 10."}, {"id": 99, "topic": "10. الحلقات التكرارية (for)", "type": "mcq", "prompt": "كم مرة تُنفذ الحلقة التالية؟", "code": "for (let i = 5; i < 5; i++) {\n  console.log(i);\n}", "options": ["مرة واحدة", "5 مرات", "0 (لا تُنفذ أبداً)", "حلقة لا نهائية"], "correct": 2, "explanation": "الشرط 5 < 5 خطأ منذ البداية فلا تُنفذ الحلقة."}, {"id": 100, "topic": "10. الحلقات التكرارية (for)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let count = 0;\nfor (let i = 0; i < 6; i++) {\n  count++;\n}\nconsole.log(count);", "options": ["5", "6", "7", "0"], "correct": 1, "explanation": "تدور الحلقة 6 مرات وتزيد count بمقدار 1 في كل مرة ليصبح 6."}, {"id": 101, "topic": "10. الحلقات التكرارية (for)", "type": "mcq", "prompt": "أي جزء في جملة for يُنفذ مرة واحدة فقط في البداية؟", "code": "for (let i = 0; i < 10; i++)", "options": ["let i = 0", "i < 10", "i++", "جسم الحلقة"], "correct": 0, "explanation": "جملة التهيئة الابتدائية (let i = 0) تُنفذ مرة واحدة فقط قبل بدء التكرار."}, {"id": 102, "topic": "10. الحلقات التكرارية (for)", "type": "code", "prompt": "اكتب حلقة for تطبع الأرقام من 0 إلى 4 (كل رقم في سطر):", "starterCode": "", "modelCode": "for (let i = 0; i < 5; i++) {\n  console.log(i);\n}", "expectedOutput": "0\n1\n2\n3\n4", "requiredPatterns": ["for", "console.log"], "explanation": "نبدأ من i = 0 بشرط i < 5 ونطبع i."}, {"id": 103, "topic": "10. الحلقات التكرارية (for)", "type": "code", "prompt": "اكتب حلقة for تطبع الأعداد الزوجية 2 و 4 و 6 و 8:", "starterCode": "", "modelCode": "for (let i = 2; i <= 8; i += 2) {\n  console.log(i);\n}", "expectedOutput": "2\n4\n6\n8", "requiredPatterns": ["for", "console.log"], "explanation": "نبدأ من 2 ونزيد 2 في كل خطوة حتى 8."}, {"id": 104, "topic": "10. الحلقات التكرارية (for)", "type": "code", "prompt": "استخدم حلقة for لحساب مجموع الأعداد من 1 إلى 5 وطباعة الناتج النهائي فقط:", "starterCode": "", "modelCode": "let sum = 0;\nfor (let i = 1; i <= 5; i++) {\n  sum += i;\n}\nconsole.log(sum);", "expectedOutput": "15", "requiredPatterns": ["for", "console.log"], "explanation": "نجمع الأعداد داخل متغير sum ثم نطبعه بعد انتهاء الحلقة (15)."}, {"id": 105, "topic": "11. مراجعة المنطق والحلقات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let c = 0;\nfor (let i = 1; i <= 10; i++) {\n  if (i % 3 === 0) {\n    c++;\n  }\n}\nconsole.log(c);", "options": ["3", "4", "10", "9"], "correct": 0, "explanation": "الأعداد التي تقبل القسمة على 3 بين 1 و 10 هي 3 و 6 و 9 (وعددها 3)."}, {"id": 106, "topic": "11. مراجعة المنطق والحلقات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let s = 0;\nfor (let i = 1; i <= 5; i++) {\n  if (i > 3) {\n    s += i;\n  }\n}\nconsole.log(s);", "options": ["15", "9", "12", "5"], "correct": 1, "explanation": "الأعداد الأكبر من 3 في النطاق هي 4 و 5، ومجموعهما 9."}, {"id": 107, "topic": "11. مراجعة المنطق والحلقات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "for (let i = 1; i <= 4; i++) {\n  if (i === 3) {\n    break;\n  }\n  console.log(i);\n}", "options": ["1\n2\n3\n4", "1\n2", "1\n2\n4", "3"], "correct": 1, "explanation": "الأمر break يوقف الحلقة تماماً عندما تصل i إلى 3، فيطبع 1 و 2 فقط."}, {"id": 108, "topic": "11. مراجعة المنطق والحلقات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "for (let i = 1; i <= 4; i++) {\n  if (i === 3) {\n    continue;\n  }\n  console.log(i);\n}", "options": ["1\n2", "1\n2\n4", "1\n2\n3\n4", "3"], "correct": 1, "explanation": "الأمر continue يتخطى الدورة الحالية (عند i === 3) ويكمل الباقي فيطبع 1 و 2 و 4."}, {"id": 109, "topic": "11. مراجعة المنطق والحلقات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let prod = 1;\nfor (let i = 1; i <= 3; i++) {\n  prod *= i;\n}\nconsole.log(prod);", "options": ["6", "3", "1", "9"], "correct": 0, "explanation": "حاصل ضرب 1 × 2 × 3 يساوي 6."}, {"id": 110, "topic": "11. مراجعة المنطق والحلقات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let count = 0;\nfor (let i = 1; i <= 6; i++) {\n  if (i % 2 === 1) {\n    count++;\n  }\n}\nconsole.log(count);", "options": ["2", "3", "6", "1"], "correct": 1, "explanation": "الأعداد الفردية من 1 إلى 6 هي 1 و 3 و 5 وعددها 3."}, {"id": 111, "topic": "11. مراجعة المنطق والحلقات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = 10;\nfor (let i = 0; i < 3; i++) {\n  x -= 2;\n}\nconsole.log(x);", "options": ["10", "6", "4", "8"], "correct": 2, "explanation": "يُطرح الرقم 2 ثلاث مرات من 10: 10 - 6 = 4."}, {"id": 112, "topic": "11. مراجعة المنطق والحلقات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let ans = 0;\nfor (let i = 1; i <= 5; i++) {\n  if (i === 2 || i === 4) {\n    ans += 10;\n  }\n}\nconsole.log(ans);", "options": ["10", "20", "50", "6"], "correct": 1, "explanation": "يتحقق الشرط مرتين (عند 2 وعند 4) فتُضاف 10 مرتين = 20."}, {"id": 113, "topic": "11. مراجعة المنطق والحلقات", "type": "code", "prompt": "اكتب برنامجاً يطبع فقط الأعداد الأكبر من 5 في حلقة من 1 إلى 8:", "starterCode": "", "modelCode": "for (let i = 1; i <= 8; i++) {\n  if (i > 5) {\n    console.log(i);\n  }\n}", "expectedOutput": "6\n7\n8", "requiredPatterns": ["for", "if", "5", "console.log"], "explanation": "نضع جملة if (i > 5) داخل حلقة for."}, {"id": 114, "topic": "11. مراجعة المنطق والحلقات", "type": "code", "prompt": "اكتب برنامجاً يحسب مجموع الأعداد الفردية من 1 إلى 5 ويطبع الناتج (9):", "starterCode": "", "modelCode": "let sum = 0;\nfor (let i = 1; i <= 5; i++) {\n  if (i % 2 !== 0) {\n    sum += i;\n  }\n}\nconsole.log(sum);", "expectedOutput": "9", "requiredPatterns": ["for", "if", "%", "console.log"], "explanation": "نجمع الأعداد التي باقي قسمتها على 2 لا يساوي صفر (1 + 3 + 5 = 9)."}, {"id": 115, "topic": "12. الدوال (Functions)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "function greet() {\n  console.log(\"Welcome\");\n}\ngreet();", "options": ["greet", "Welcome", "لا يطبع شيئاً", "Error"], "correct": 1, "explanation": "استدعاء الدالة greet() ينفذ الأمر بداخلها ويطبع Welcome."}, {"id": 116, "topic": "12. الدوال (Functions)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "function square(x) {\n  return x * x;\n}\nconsole.log(square(5));", "options": ["5", "10", "25", "x * x"], "correct": 2, "explanation": "الدالة تعيد مربع العدد 5 وهو 25."}, {"id": 117, "topic": "12. الدوال (Functions)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "function calc(a, b) {\n  return a + b * 2;\n}\nconsole.log(calc(3, 4));", "options": ["14", "11", "10", "24"], "correct": 1, "explanation": "يُعوض a=3 و b=4: 3 + 4 * 2 = 3 + 8 = 11."}, {"id": 118, "topic": "12. الدوال (Functions)", "type": "mcq", "prompt": "ما وظيفة الكلمة المحجوزة return داخل الدالة؟", "code": "", "options": ["طباعة النص على الشاشة", "إرجاع قيمة ناتجة من الدالة وإنهاء تنفيذها", "تكرار الدالة", "حذف المتغيرات"], "correct": 1, "explanation": "تُعيد return النتيجة إلى مكان استدعاء الدالة وتُنهي عمل الدالة."}, {"id": 119, "topic": "12. الدوال (Functions)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "function test(n) {\n  return n + 1;\n  return n + 5;\n}\nconsole.log(test(10));", "options": ["11", "15", "16", "Error"], "correct": 0, "explanation": "تتوقف الدالة عند أول جملة return وتعيد 11."}, {"id": 120, "topic": "12. الدوال (Functions)", "type": "mcq", "prompt": "كم مرة ستُطبع كلمة Hi في الكود التالي؟", "code": "function sayHi() {\n  console.log(\"Hi\");\n}", "options": ["مرة واحدة", "صفر (لم يتم استدعاء الدالة)", "مرتان", "Error"], "correct": 1, "explanation": "تعريف الدالة وحده لا ينفذها ما لم يتم استدعاؤها باسمها sayHi()."}, {"id": 121, "topic": "12. الدوال (Functions)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "function sub(x, y) {\n  return x - y;\n}\nconsole.log(sub(10, 3));", "options": ["7", "-7", "13", "30"], "correct": 0, "explanation": "10 - 3 = 7."}, {"id": 122, "topic": "12. الدوال (Functions)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "function isAdult(age) {\n  return age >= 18;\n}\nconsole.log(isAdult(21));", "options": ["21", "18", "true", "false"], "correct": 2, "explanation": "تُرجع الدالة نتيجة المقارنة 21 >= 18 وهي true."}, {"id": 123, "topic": "12. الدوال (Functions)", "type": "code", "prompt": "أنشئ دالة باسم triple تأخذ رقماً n وتُرجع ثلاثة أضعافه، ثم اطبع ناتج triple(4):", "starterCode": "", "modelCode": "function triple(n) {\n  return n * 3;\n}\nconsole.log(triple(4));", "expectedOutput": "12", "requiredPatterns": ["function", "triple", "return", "3", "console.log"], "explanation": "نعرّف function triple(n) { return n * 3; } ونطبع triple(4)."}, {"id": 124, "topic": "12. الدوال (Functions)", "type": "code", "prompt": "أنشئ دالة باسم multiply تأخذ (x, y) وتُرجع حاصل ضربهما، ثم اطبع multiply(6, 7):", "starterCode": "", "modelCode": "function multiply(x, y) {\n  return x * y;\n}\nconsole.log(multiply(6, 7));", "expectedOutput": "42", "requiredPatterns": ["function", "multiply", "return", "*", "console.log"], "explanation": "نُرجع x * y ثم نطبع multiply(6, 7)."}, {"id": 125, "topic": "13. دوال الرياضيات (Math)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.floor(4.9));", "options": ["5", "4", "4.9", "0"], "correct": 1, "explanation": "الدالة Math.floor تقرّب العدد العشري لأقرب عدد صحيح أصغر (4)."}, {"id": 126, "topic": "13. دوال الرياضيات (Math)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.ceil(4.1));", "options": ["4", "5", "4.1", "1"], "correct": 1, "explanation": "الدالة Math.ceil تقرّب العدد العشري لأقرب عدد صحيح أكبر (5)."}, {"id": 127, "topic": "13. دوال الرياضيات (Math)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.round(3.6));", "options": ["3", "4", "3.6", "3.5"], "correct": 1, "explanation": "الدالة Math.round تقرّب لأقرب عدد صحيح (3.6 تُقرّب إلى 4)."}, {"id": 128, "topic": "13. دوال الرياضيات (Math)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.max(12, 45, 8, 30));", "options": ["8", "45", "30", "12"], "correct": 1, "explanation": "الدالة Math.max تُرجع أكبر قيمة بين الأرقام المُمررة وهي 45."}, {"id": 129, "topic": "13. دوال الرياضيات (Math)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.min(12, 45, 8, 30));", "options": ["8", "45", "12", "30"], "correct": 0, "explanation": "الدالة Math.min تُرجع أصغر قيمة بين الأرقام المُمررة وهي 8."}, {"id": 130, "topic": "13. دوال الرياضيات (Math)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.abs(-15));", "options": ["-15", "15", "0", "1"], "correct": 1, "explanation": "الدالة Math.abs تُرجع القيمة المطلقة (الموجبة) للعدد وهي 15."}, {"id": 131, "topic": "13. دوال الرياضيات (Math)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.sqrt(81));", "options": ["9", "81", "18", "7"], "correct": 0, "explanation": "الدالة Math.sqrt تحسب الجذر التربيعي للعدد 81 وهو 9."}, {"id": 132, "topic": "13. دوال الرياضيات (Math)", "type": "mcq", "prompt": "ما نطاق الأرقام التي تُرجعها الدالة Math.random()؟", "code": "", "options": ["من 1 إلى 10", "من 0 إلى 100", "عدد عشري أكبر من أو يساوي 0 وأقل من 1", "أعداد صحيحة فقط"], "correct": 2, "explanation": "تُرجع Math.random() رقماً عشوائياً عشرياً في النطاق [0, 1)."}, {"id": 133, "topic": "13. دوال الرياضيات (Math)", "type": "code", "prompt": "استخدم دالة Math المناسبة لطباعة القيمة الأكبر بين الأرقام (19, 64, 27):", "starterCode": "", "modelCode": "console.log(Math.max(19, 64, 27));", "expectedOutput": "64", "requiredPatterns": ["Math.max", "console.log"], "explanation": "نستخدم Math.max(19, 64, 27) داخل console.log."}, {"id": 134, "topic": "13. دوال الرياضيات (Math)", "type": "code", "prompt": "استخدم دالة Math المناسبة لتقريب العدد 7.8 لأسفل (للحصول على 7) وطباعته:", "starterCode": "", "modelCode": "console.log(Math.floor(7.8));", "expectedOutput": "7", "requiredPatterns": ["Math.floor", "7.8", "console.log"], "explanation": "نستخدم Math.floor(7.8) للحصول على 7."}, {"id": 135, "topic": "14. مراجعة الدوال والرياضيات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.round(2.4) + Math.ceil(2.1));", "options": ["4", "5", "6", "4.5"], "correct": 1, "explanation": "Math.round(2.4) = 2 و Math.ceil(2.1) = 3، والمجموع 5."}, {"id": 136, "topic": "14. مراجعة الدوال والرياضيات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "function getMax(a, b) {\n  return Math.max(a, b);\n}\nconsole.log(getMax(14, 9));", "options": ["14", "9", "23", "5"], "correct": 0, "explanation": "الدالة تُرجع أكبر القيمتين باستخدام Math.max وهو 14."}, {"id": 137, "topic": "14. مراجعة الدوال والرياضيات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.floor(Math.sqrt(50)));", "options": ["7", "8", "50", "25"], "correct": 0, "explanation": "الجذر التربيعي لـ 50 هو تقريباً 7.07، وتقريبه لأسفل هو 7."}, {"id": 138, "topic": "14. مراجعة الدوال والرياضيات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.abs(10 - 25));", "options": ["-15", "15", "35", "10"], "correct": 1, "explanation": "10 - 25 = -15، والقيمة المطلقة لها هي 15."}, {"id": 139, "topic": "14. مراجعة الدوال والرياضيات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "function half(n) {\n  return Math.floor(n / 2);\n}\nconsole.log(half(9));", "options": ["4.5", "4", "5", "9"], "correct": 1, "explanation": "9 / 2 = 4.5 و Math.floor(4.5) = 4."}, {"id": 140, "topic": "14. مراجعة الدوال والرياضيات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.min(-5, -10, 0));", "options": ["0", "-5", "-10", "5"], "correct": 2, "explanation": "العدد -10 هو الأصغر رياضياً بين الأعداد المعطاة."}, {"id": 141, "topic": "14. مراجعة الدوال والرياضيات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(Math.pow(3, 3));", "options": ["9", "6", "27", "81"], "correct": 2, "explanation": "الدالة Math.pow(3, 3) تحسب 3 أس 3 = 27."}, {"id": 142, "topic": "14. مراجعة الدوال والرياضيات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = 6.5;\nconsole.log(Math.round(x));", "options": ["6", "7", "6.5", "0"], "correct": 1, "explanation": "الكسور من .5 فأعلى تُقرّب للأعلى في Math.round ليصبح الناتج 7."}, {"id": 143, "topic": "14. مراجعة الدوال والرياضيات", "type": "code", "prompt": "اكتب برنامجاً يحسب الجذر التربيعي للعدد 121 باستخدام Math.sqrt ويطبعه:", "starterCode": "", "modelCode": "console.log(Math.sqrt(121));", "expectedOutput": "11", "requiredPatterns": ["Math.sqrt", "121", "console.log"], "explanation": "نستخدم Math.sqrt(121) داخل console.log."}, {"id": 144, "topic": "14. مراجعة الدوال والرياضيات", "type": "code", "prompt": "أنشئ دالة باسم diff تُرجع الفرق الموجب دائماً بين a و b باستخدام Math.abs، واطبع diff(10, 28):", "starterCode": "", "modelCode": "function diff(a, b) {\n  return Math.abs(a - b);\n}\nconsole.log(diff(10, 28));", "expectedOutput": "18", "requiredPatterns": ["function", "Math.abs", "return", "console.log"], "explanation": "نستخدم Math.abs(a - b) للحصول على الفرق الموجب 18."}, {"id": 145, "topic": "15. أنواع البيانات (Data Types)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(typeof 42);", "options": ["\"number\"", "\"string\"", "\"integer\"", "\"boolean\""], "correct": 0, "explanation": "نوع البيانات للرقم 42 في JavaScript هو number."}, {"id": 146, "topic": "15. أنواع البيانات (Data Types)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(typeof \"Hello\");", "options": ["\"text\"", "\"string\"", "\"char\"", "\"word\""], "correct": 1, "explanation": "النصوص في JavaScript نوعها string."}, {"id": 147, "topic": "15. أنواع البيانات (Data Types)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "console.log(typeof true);", "options": ["\"boolean\"", "\"string\"", "\"number\"", "\"logic\""], "correct": 0, "explanation": "القيم المنطقية true و false نوعها boolean."}, {"id": 148, "topic": "15. أنواع البيانات (Data Types)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let text = \"JavaScript\";\nconsole.log(text.length);", "options": ["9", "10", "11", "Error"], "correct": 1, "explanation": "عدد أحرف كلمة JavaScript هو 10 أحرف."}, {"id": 149, "topic": "15. أنواع البيانات (Data Types)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let str = \"7\";\nlet num = Number(str);\nconsole.log(num + 3);", "options": ["\"73\"", "10", "73", "Error"], "correct": 1, "explanation": "الدالة Number(\"7\") تحول النص إلى رقم 7، ثم 7 + 3 = 10."}, {"id": 150, "topic": "15. أنواع البيانات (Data Types)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let n = 25;\nconsole.log(typeof String(n));", "options": ["\"number\"", "\"string\"", "\"25\"", "\"object\""], "correct": 1, "explanation": "الدالة String(25) تحول الرقم إلى نص من نوع string."}, {"id": 151, "topic": "15. أنواع البيانات (Data Types)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x;\nconsole.log(typeof x);", "options": ["\"null\"", "\"undefined\"", "\"empty\"", "\"number\""], "correct": 1, "explanation": "المتغير الذي لم تُسند إليه قيمة بعد يكون نوعه undefined."}, {"id": 152, "topic": "15. أنواع البيانات (Data Types)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let word = \"qureo\";\nconsole.log(word.toUpperCase());", "options": ["qureo", "QUREO", "Qureo", "Error"], "correct": 1, "explanation": "الدالة toUpperCase() تحول جميع أحرف النص إلى أحرف كبيرة QUREO."}, {"id": 153, "topic": "15. أنواع البيانات (Data Types)", "type": "code", "prompt": "اطبع عدد أحرف النص الموجود في المتغير lang:", "starterCode": "let lang = \"Python\";\n", "modelCode": "let lang = \"Python\";\nconsole.log(lang.length);", "expectedOutput": "6", "requiredPatterns": ["lang.length", "console.log"], "explanation": "نستخدم الخاصية .length لطباعة عدد أحرف النص (6)."}, {"id": 154, "topic": "15. أنواع البيانات (Data Types)", "type": "code", "prompt": "حوّل النص \"15\" إلى رقم باستخدام Number() واجمع عليه 5 ثم اطبع الناتج (20):", "starterCode": "let s = \"15\";\n", "modelCode": "let s = \"15\";\nconsole.log(Number(s) + 5);", "expectedOutput": "20", "requiredPatterns": ["Number", "5", "console.log"], "explanation": "نحول s باستخدام Number(s) ثم نجمع 5."}, {"id": 155, "topic": "16. المصفوفات (Arrays)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let num = [1, 2, 3];\nlet sum = 0;\nfor (let i = 0; i < 3; i++) {\n  sum = sum + num[i];\n}\nconsole.log(sum);", "options": ["6", "2", "1", "3"], "correct": 0, "explanation": "البرنامج يقوم بجمع القيم في المصفوفة (1 + 2 + 3) ويطبع المجموع 6."}, {"id": 156, "topic": "16. المصفوفات (Arrays)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let fruits = [\"Apple\", \"Banana\", \"Orange\"];\nconsole.log(fruits[0]);", "options": ["Apple", "Banana", "Orange", "3"], "correct": 0, "explanation": "العنصر الأول في المصفوفة يحمل الفهرس 0 وهو Apple."}, {"id": 157, "topic": "16. المصفوفات (Arrays)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let arr = [10, 20, 30, 40];\nconsole.log(arr.length);", "options": ["3", "4", "40", "10"], "correct": 1, "explanation": "تحتوي المصفوفة على 4 عناصر، لذا arr.length تساوي 4."}, {"id": 158, "topic": "16. المصفوفات (Arrays)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let nums = [5, 10, 15];\nnums.push(20);\nconsole.log(nums.length);", "options": ["3", "4", "20", "35"], "correct": 1, "explanation": "الدالة push تضيف عنصراً في نهاية المصفوفة فيصبح طولها 4."}, {"id": 159, "topic": "16. المصفوفات (Arrays)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let items = [\"A\", \"B\", \"C\"];\nitems[1] = \"Z\";\nconsole.log(items[1]);", "options": ["A", "B", "Z", "C"], "correct": 2, "explanation": "تم استبدال العنصر ذي الفهرس 1 بالقيمة \"Z\"."}, {"id": 160, "topic": "16. المصفوفات (Arrays)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let a = [10, 20, 30];\nconsole.log(a[a.length - 1]);", "options": ["10", "20", "30", "3"], "correct": 2, "explanation": "a.length - 1 هو الفهرس الأخير (2) وقيمته 30."}, {"id": 161, "topic": "16. المصفوفات (Arrays)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let nums = [2, 4, 6];\nnums.pop();\nconsole.log(nums.length);", "options": ["3", "2", "6", "1"], "correct": 1, "explanation": "الدالة pop تحذف العنصر الأخير من المصفوفة فيصبح طولها 2."}, {"id": 162, "topic": "16. المصفوفات (Arrays)", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let data = [3, 6, 9];\nconsole.log(data[0] + data[2]);", "options": ["9", "12", "15", "18"], "correct": 1, "explanation": "data[0] = 3 و data[2] = 9، ومجموعهما 12."}, {"id": 163, "topic": "16. المصفوفات (Arrays)", "type": "code", "prompt": "اطبع طول المصفوفة num على وحدة التحكم (لا تدخل القيمة العددية للطول مباشرة):", "starterCode": "let num = [5, 10, 15, 20, 25];\n", "modelCode": "let num = [5, 10, 15, 20, 25];\nconsole.log(num.length);", "expectedOutput": "5", "requiredPatterns": ["num.length", "console.log"], "explanation": "لطباعة طول المصفوفة، اكتب \"num.length\" داخل \"console.log()\"."}, {"id": 164, "topic": "16. المصفوفات (Arrays)", "type": "code", "prompt": "اطبع العنصر الثاني (\"Cairo\") من المصفوفة cities:", "starterCode": "let cities = [\"Alex\", \"Cairo\", \"Giza\"];\n", "modelCode": "let cities = [\"Alex\", \"Cairo\", \"Giza\"];\nconsole.log(cities[1]);", "expectedOutput": "Cairo", "requiredPatterns": ["cities[1]", "console.log"], "explanation": "العنصر الثاني يحمل الفهرس 1: cities[1]."}, {"id": 165, "topic": "16. المصفوفات (Arrays)", "type": "code", "prompt": "أضف الرقم 40 إلى نهاية المصفوفة scores باستخدام push ثم اطبع طولها:", "starterCode": "let scores = [10, 20, 30];\n", "modelCode": "let scores = [10, 20, 30];\nscores.push(40);\nconsole.log(scores.length);", "expectedOutput": "4", "requiredPatterns": ["push", "40", "scores.length", "console.log"], "explanation": "نستخدم scores.push(40); ثم console.log(scores.length);."}, {"id": 166, "topic": "17. مراجعة البيانات والمصفوفات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let arr = [2, 5, 8, 11];\nlet count = 0;\nfor (let i = 0; i < arr.length; i++) {\n  if (arr[i] > 5) {\n    count++;\n  }\n}\nconsole.log(count);", "options": ["2", "3", "4", "19"], "correct": 0, "explanation": "العناصر الأكبر من 5 هي 8 و 11 وعددها 2."}, {"id": 167, "topic": "17. مراجعة البيانات والمصفوفات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let words = [\"Hi\", \"Hello\", \"Hey\"];\nconsole.log(words[1].length);", "options": ["2", "5", "3", "10"], "correct": 1, "explanation": "words[1] هي \"Hello\" وطولها 5 أحرف."}, {"id": 168, "topic": "17. مراجعة البيانات والمصفوفات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let nums = [10, 20, 30];\nlet res = 0;\nfor (let i = 0; i < nums.length; i++) {\n  if (i % 2 === 0) {\n    res += nums[i];\n  }\n}\nconsole.log(res);", "options": ["30", "40", "60", "20"], "correct": 1, "explanation": "الفهارس الزوجية هي 0 و 2 وقيمها 10 + 30 = 40."}, {"id": 169, "topic": "17. مراجعة البيانات والمصفوفات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let list = [\"A\", \"B\"];\nlist.push(\"C\");\nconsole.log(list[2]);", "options": ["A", "B", "C", "undefined"], "correct": 2, "explanation": "أصبحت \"C\" في الفهرس 2."}, {"id": 170, "topic": "17. مراجعة البيانات والمصفوفات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let x = [4, 8, 12];\nconsole.log(typeof x);", "options": ["\"array\"", "\"object\"", "\"number\"", "\"list\""], "correct": 1, "explanation": "في لغة JavaScript تُعامل المصفوفات تقنياً كنوع object."}, {"id": 171, "topic": "17. مراجعة البيانات والمصفوفات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let nums = [7, 3, 9, 2];\nlet min = nums[0];\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] < min) {\n    min = nums[i];\n  }\n}\nconsole.log(min);", "options": ["7", "3", "9", "2"], "correct": 3, "explanation": "يبحث البرنامج عن أصغر رقم في المصفوفة وهو 2."}, {"id": 172, "topic": "17. مراجعة البيانات والمصفوفات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let a = [\"1\", \"2\"];\nconsole.log(Number(a[0]) + Number(a[1]));", "options": ["\"12\"", "3", "12", "Error"], "correct": 1, "explanation": "يتم تحويل العنصرين إلى رقمين 1 و 2 وجمعهما ليكون الناتج 3."}, {"id": 173, "topic": "17. مراجعة البيانات والمصفوفات", "type": "mcq", "prompt": "اختر ناتج تنفيذ البرنامج التالي:", "code": "let arr = [5, 10, 15];\narr[0] = arr[1] + arr[2];\nconsole.log(arr[0]);", "options": ["5", "15", "25", "30"], "correct": 2, "explanation": "arr[1] + arr[2] = 10 + 15 = 25."}, {"id": 174, "topic": "17. مراجعة البيانات والمصفوفات", "type": "code", "prompt": "اكتب برنامجاً يجمع جميع عناصر المصفوفة vals ويطبع المجموع (30):", "starterCode": "let vals = [5, 10, 15];\n", "modelCode": "let vals = [5, 10, 15];\nlet sum = 0;\nfor (let i = 0; i < vals.length; i++) {\n  sum += vals[i];\n}\nconsole.log(sum);", "expectedOutput": "30", "requiredPatterns": ["for", "vals", "console.log"], "explanation": "نمر على عناصر المصفوفة بحلقة for ونجمعها في sum."}, {"id": 175, "topic": "17. مراجعة البيانات والمصفوفات", "type": "code", "prompt": "اطبع آخر عنصر في المصفوفة nums باستخدام nums.length:", "starterCode": "let nums = [11, 22, 33, 44];\n", "modelCode": "let nums = [11, 22, 33, 44];\nconsole.log(nums[nums.length - 1]);", "expectedOutput": "44", "requiredPatterns": ["nums.length", "console.log"], "explanation": "آخر فهرس في أي مصفوفة هو nums.length - 1."}, {"id": 176, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "mcq", "prompt": "حدد البرنامج الذي يقوم بإخراج ما يلي:\nالرصيد كاف.", "code": "", "options": ["let balance = 500;\nlet cost = 300;\nif (balance >= cost) {\n  console.log(\"الرصيد كاف.\");\n} else {\n  console.log(\"الرصيد غير كاف.\");\n}", "let balance = 200;\nlet cost = 300;\nif (balance >= cost) {\n  console.log(\"الرصيد كاف.\");\n} else {\n  console.log(\"الرصيد غير كاف.\");\n}", "let balance = 500;\nlet cost = 300;\nif (balance == cost) {\n  console.log(\"الرصيد كاف.\");\n} else {\n  console.log(\"الرصيد غير كاف.\");\n}", "let balance = 500;\nlet cost = 300;\nif (balance <= cost) {\n  console.log(\"الرصيد كاف.\");\n} else {\n  console.log(\"الرصيد غير كاف.\");\n}"], "correct": 0, "explanation": "عندما يكون balance = 500 و cost = 300 فإن الشرط balance >= cost يتحقق ويطبع \"الرصيد كاف.\"."}, {"id": 177, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let a = 10;\nlet b = 20;\na = b;\nb = a;\nconsole.log(a, b);", "options": ["10 20", "20 10", "20 20", "10 10"], "correct": 2, "explanation": "أولاً أصبحت a = 20، ثم أُسنِدت قيمة a الجديدة (20) إلى b فصارتا 20 20."}, {"id": 178, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let x = 5;\nlet y = 10;\nlet temp = x;\nx = y;\ny = temp;\nconsole.log(x, y);", "options": ["5 10", "10 5", "5 5", "10 10"], "correct": 1, "explanation": "يتم تبديل قيمتي x و y باستخدام متغير وسيط temp ليصبح الناتج 10 5."}, {"id": 179, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let p = 100;\nif (p > 50) {\n  p = p - 30;\n}\nif (p > 50) {\n  p = p - 30;\n}\nconsole.log(p);", "options": ["100", "70", "40", "10"], "correct": 2, "explanation": "في الجملة الأولى تصبح p = 70 (أكبر من 50)، فتتحقق الجملة الثانية أيضاً وتصبح 40."}, {"id": 180, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let score = 70;\nif (score >= 80) {\n  score += 10;\n} else {\n  score += 5;\n}\nconsole.log(score);", "options": ["80", "75", "70", "85"], "correct": 1, "explanation": "الشرط 70 >= 80 خطأ، فينفذ else ويزيد 5 ليصبح 75."}, {"id": 181, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let a = 4;\nlet b = 6;\na = a * 2;\nb = b + a;\nconsole.log(b);", "options": ["10", "14", "16", "20"], "correct": 1, "explanation": "تصبح a = 8، ثم b = 6 + 8 = 14."}, {"id": 182, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "mcq", "prompt": "حدد البرنامج الذي يقوم بإخراج الرقم 18:", "code": "", "options": ["let x = 6;\nconsole.log(x * 3);", "let x = 6;\nconsole.log(x + 3);", "let x = 6;\nconsole.log(x * 2);", "let x = 6;\nconsole.log(x - 3);"], "correct": 0, "explanation": "6 * 3 = 18."}, {"id": 183, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let n = 15;\nif (n > 10) {\n  if (n < 20) {\n    console.log(\"Inside\");\n  }\n}", "options": ["Inside", "15", "لا يطبع شيئاً", "Error"], "correct": 0, "explanation": "كلا الشرطين المتداخلين صحيح (15 > 10 و 15 < 20) فيطبع Inside."}, {"id": 184, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "code", "prompt": "اكتب برنامجاً يُعرّف balance = 400 و cost = 250 ويطبع \"Enough\" إذا كان balance >= cost:", "starterCode": "", "modelCode": "let balance = 400;\nlet cost = 250;\nif (balance >= cost) {\n  console.log(\"Enough\");\n}", "expectedOutput": "Enough", "requiredPatterns": ["balance", "cost", "if", "Enough"], "explanation": "نختبر balance >= cost ونطبع \"Enough\"."}, {"id": 185, "topic": "18. مخرجات المتغيرات والشروط (TOFAS - الجزء 1)", "type": "code", "prompt": "لديك a = 12 و b = 30، بدّل قيمتيهما واطبع a ثم b (كل قيمة في سطر):", "starterCode": "let a = 12;\nlet b = 30;\n", "modelCode": "let a = 12;\nlet b = 30;\nlet temp = a;\na = b;\nb = temp;\nconsole.log(a);\nconsole.log(b);", "expectedOutput": "30\n12", "requiredPatterns": ["console.log"], "explanation": "نستخدم متغيراً ثالثاً للتبديل ثم نطبع a و b."}, {"id": 186, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "mcq", "prompt": "حدد البرنامج الذي يقوم بإخراج ما يلي:\nعالي\nتوقف", "code": "", "options": ["let fanStatus = \"عالي\";\nconsole.log(fanStatus);\nfanStatus = \"توقف\";\nconsole.log(fanStatus);", "let fanStatus = \"عالي\";\nfanStatus = \"توقف\";\nconsole.log(fanStatus);\nconsole.log(fanStatus);", "let fanStatus = \"عالي\";\nconsole.log(fanStatus);\nconsole.log(fanStatus);\nfanStatus = \"توقف\";", "let fanStatus = \"توقف\";\nconsole.log(fanStatus);\nfanStatus = \"عالي\";\nconsole.log(fanStatus);"], "correct": 0, "explanation": "تُطبع القيمة الأولى \"عالي\"، ثم يُحدّث المتغير إلى \"توقف\" ويُطبع في السطر الثاني."}, {"id": 187, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "mcq", "prompt": "حدد البرنامج الذي يقوم بإخراج ما يلي:\n8", "code": "", "options": ["let num = 9;\nconsole.log(num - 2);", "let num = 9;\nnum = num - 1;\nconsole.log(num);", "let num = 9;\nnum - 1 = num;\nconsole.log(num);", "let num = 9;\nnum = num + 1;\nconsole.log(num);"], "correct": 1, "explanation": "يتم إنقاص قيمة num بمقدار 1 لتصبح 8 ثم طباعتها."}, {"id": 188, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let status = \"Start\";\nconsole.log(status);\nstatus = \"End\";\nconsole.log(status);", "options": ["Start\nStart", "End\nEnd", "Start\nEnd", "End\nStart"], "correct": 2, "explanation": "يطبع القيمة الابتدائية Start ثم القيمة المحدّثة End."}, {"id": 189, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let x = 2;\nx = x * 3;\nx = x + 4;\nconsole.log(x);", "options": ["6", "10", "14", "24"], "correct": 1, "explanation": "2 * 3 = 6 ثم 6 + 4 = 10."}, {"id": 190, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let a = 10;\nlet b = 3;\nconsole.log(a % b);\nconsole.log(a - b);", "options": ["1\n7", "3\n7", "1\n13", "7\n1"], "correct": 0, "explanation": "10 % 3 = 1 و 10 - 3 = 7."}, {"id": 191, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let mode = 1;\nif (mode === 1) {\n  mode = 2;\n} else if (mode === 2) {\n  mode = 3;\n}\nconsole.log(mode);", "options": ["1", "2", "3", "Error"], "correct": 1, "explanation": "يتحقق الشرط الأول فتصبح mode = 2، ولا يدخل فرع else if فيطبع 2."}, {"id": 192, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let v = 5;\nv += 2;\nv *= 3;\nconsole.log(v);", "options": ["21", "11", "15", "17"], "correct": 0, "explanation": "أولاً v = 5 + 2 = 7، ثم v = 7 * 3 = 21."}, {"id": 193, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let count = 1;\nconsole.log(count);\ncount++;\nconsole.log(count);\ncount++;\nconsole.log(count);", "options": ["1\n2\n3", "2\n3\n4", "1\n1\n1", "3\n3\n3"], "correct": 0, "explanation": "يطبع قيمة count بعد كل زيادة فيطبع 1 ثم 2 ثم 3."}, {"id": 194, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "code", "prompt": "عرّف متغيراً باسم state قيمته \"ON\" واطبعه، ثم غيّر قيمته إلى \"OFF\" واطبعه مرة أخرى:", "starterCode": "", "modelCode": "let state = \"ON\";\nconsole.log(state);\nstate = \"OFF\";\nconsole.log(state);", "expectedOutput": "ON\nOFF", "requiredPatterns": ["state", "ON", "OFF", "console.log"], "explanation": "نطبع state قبل التحديث وبعده."}, {"id": 195, "topic": "19. مخرجات المتغيرات والشروط (TOFAS - الجزء 2)", "type": "code", "prompt": "ابدأ بالمتغير val = 4، اضربه في 5 ثم اطرح منه 2 واطبع الناتج (18):", "starterCode": "let val = 4;\n", "modelCode": "let val = 4;\nval = val * 5;\nval = val - 2;\nconsole.log(val);", "expectedOutput": "18", "requiredPatterns": ["val", "5", "2", "console.log"], "explanation": "نُجري العمليتين بالترتيب ثم نطبع val."}, {"id": 196, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  total = total + i * 2;\n}\nconsole.log(total);", "options": ["6", "12", "18", "24"], "correct": 1, "explanation": "تجمع الحلقة 2 + 4 + 6 = 12."}, {"id": 197, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let arr = [10, 25, 15, 30];\nlet sum = 0;\nfor (let i = 0; i < arr.length; i++) {\n  if (arr[i] >= 20) {\n    sum += arr[i];\n  }\n}\nconsole.log(sum);", "options": ["80", "55", "45", "30"], "correct": 1, "explanation": "تُجمع القيم الأكبر من أو تساوي 20 فقط: 25 + 30 = 55."}, {"id": 198, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "function check(n) {\n  if (n % 2 === 0) {\n    return n / 2;\n  } else {\n    return n * 3 + 1;\n  }\n}\nconsole.log(check(5));", "options": ["2.5", "16", "15", "6"], "correct": 1, "explanation": "العدد 5 فردي، فينفذ else: 5 * 3 + 1 = 16."}, {"id": 199, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let x = 1;\nfor (let i = 0; i < 4; i++) {\n  x = x * 2;\n}\nconsole.log(x);", "options": ["8", "16", "32", "4"], "correct": 1, "explanation": "تتضاعف قيمة x أربع مرات: 1 -> 2 -> 4 -> 8 -> 16."}, {"id": 200, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let nums = [3, 6, 9, 12];\nconsole.log(nums[1] + nums[3] - nums[0]);", "options": ["15", "18", "12", "21"], "correct": 0, "explanation": "nums[1]=6، nums[3]=12، nums[0]=3: 6 + 12 - 3 = 15."}, {"id": 201, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let a = 8;\nlet b = 12;\nif (a < b && b % 4 === 0) {\n  console.log(b / a);\n} else {\n  console.log(a);\n}", "options": ["1.5", "8", "12", "4"], "correct": 0, "explanation": "الشرطان محققان (8 < 12 و 12 تقبل القسمة على 4) فيطبع 12 / 8 = 1.5."}, {"id": 202, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let res = \"\";\nfor (let i = 1; i <= 3; i++) {\n  res = res + i;\n}\nconsole.log(res);", "options": ["6", "123", "321", "1 2 3"], "correct": 1, "explanation": "بما أن res نص فارغ \"\"، يتم دمج الأرقام كنصوص ليصبح الناتج \"123\"."}, {"id": 203, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "mcq", "prompt": "ما ناتج تنفيذ البرنامج التالي؟", "code": "let scores = [80, 90, 70];\nlet avg = (scores[0] + scores[1] + scores[2]) / scores.length;\nconsole.log(avg);", "options": ["240", "80", "85", "90"], "correct": 1, "explanation": "مجموع الدرجات 240 مقسوماً على عددها 3 يساوي 80."}, {"id": 204, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "code", "prompt": "اكتب برنامجاً يحسب ويطبع متوسط عناصر المصفوفة marks (الناتج 85):", "starterCode": "let marks = [80, 90, 85];\n", "modelCode": "let marks = [80, 90, 85];\nlet sum = 0;\nfor (let i = 0; i < marks.length; i++) {\n  sum += marks[i];\n}\nconsole.log(sum / marks.length);", "expectedOutput": "85", "requiredPatterns": ["marks", "length", "console.log"], "explanation": "نجمع العناصر ثم نقسم المجموع على marks.length."}, {"id": 205, "topic": "20. مخرجات المتغيرات والشروط (TOFAS - الجزء 3)", "type": "code", "prompt": "اكتب برنامجاً يطبع عدد العناصر الزوجية في المصفوفة list (الناتج 3):", "starterCode": "let list = [4, 7, 10, 13, 16];\n", "modelCode": "let list = [4, 7, 10, 13, 16];\nlet c = 0;\nfor (let i = 0; i < list.length; i++) {\n  if (list[i] % 2 === 0) {\n    c++;\n  }\n}\nconsole.log(c);", "expectedOutput": "3", "requiredPatterns": ["for", "if", "%", "console.log"], "explanation": "نعد العناصر التي باقي قسمتها على 2 يساوي 0."}];
+
+    // ================= STATE =================
+    let currentTypeFilter = "all";
+    let currentTopicFilter = "all";
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {};
+
+    // Exam state
+    let examQuestions = [];
+    let examAnswers = {};
+    let examCurrentIdx = 0;
+    let examTimerInterval = null;
+    let examSecondsLeft = 40 * 60;
+
+    function showToast(text) {
+      const t = document.getElementById("toast-msg");
+      t.textContent = text;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    // ================= INIT =================
+    function init() {
+      const select = document.getElementById("topic-select");
+      TOPICS.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        select.appendChild(opt);
+      });
+      applyFilters();
+    }
+
+    function enterApp() {
+      document.getElementById("splash-screen").style.display = "none";
+      document.getElementById("main-app").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function backToSplash() {
+      document.getElementById("main-app").style.display = "none";
+      document.getElementById("splash-screen").style.display = "flex";
+    }
+
+    // ================= PRACTICE LOGIC =================
+    function setTypeFilter(type, btn) {
+      currentTypeFilter = type;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyFilters();
+    }
+
+    function setTopicFilter(topic) {
+      currentTopicFilter = topic;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      filteredQuestions = QUESTIONS.filter(q => {
+        const matchType = currentTypeFilter === "all" || q.type === currentTypeFilter;
+        const matchTopic = currentTopicFilter === "all" || q.topic === currentTopicFilter;
+        return matchType && matchTopic;
+      });
+      currentIndex = 0;
+      renderQuestion();
+      renderIndexGrid();
+      updateStatsBar();
+    }
+
+    function resetPractice() {
+      userAnswers = {};
+      currentIndex = 0;
+      renderQuestion();
+      renderIndexGrid();
+      updateStatsBar();
+      showToast("تمت إعادة ضبط جميع الإجابات");
+    }
+
+    function updateStatsBar() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      QUESTIONS.forEach(q => {
+        if (userAnswers[q.id]) {
+          answered++;
+          if (userAnswers[q.id].isCorrect) correct++;
+        }
+      });
+      document.getElementById("stats-bar").innerHTML =
+        `تمت الإجابة: ${answered} / ${total} &nbsp;|&nbsp; صحيح: ${correct}`;
+    }
+
+    function renderQuestion() {
+      if (filteredQuestions.length === 0) {
+        document.getElementById("q-topic").textContent = "تنبيه";
+        document.getElementById("q-counter").textContent = "0 من 0";
+        document.getElementById("q-prompt").textContent = "لا توجد أسئلة مطابقة لهذا الفلتر حالياً.";
+        document.getElementById("q-code").style.display = "none";
+        document.getElementById("mcq-container").innerHTML = "";
+        document.getElementById("code-container").style.display = "none";
+        document.getElementById("feedback-box").style.display = "none";
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const saved = userAnswers[q.id];
+
+      document.getElementById("q-topic").textContent = q.topic;
+      document.getElementById("q-counter").textContent = `سؤال ${currentIndex + 1} من ${filteredQuestions.length}`;
+      document.getElementById("q-prompt").textContent = q.prompt;
+
+      const codeBox = document.getElementById("q-code");
+      if (q.code) {
+        codeBox.style.display = "block";
+        codeBox.textContent = q.code;
+      } else {
+        codeBox.style.display = "none";
+      }
+
+      const mcqDiv = document.getElementById("mcq-container");
+      const codeDiv = document.getElementById("code-container");
+      const fbBox = document.getElementById("feedback-box");
+      const modelCodeBox = document.getElementById("model-code");
+      const consoleOut = document.getElementById("console-output");
+
+      fbBox.style.display = "none";
+      modelCodeBox.style.display = "none";
+      consoleOut.style.display = "none";
+
+      if (q.type === "mcq") {
+        mcqDiv.style.display = "flex";
+        codeDiv.style.display = "none";
+        mcqDiv.innerHTML = "";
+
+        q.options.forEach((optText, idx) => {
+          const item = document.createElement("div");
+          item.className = "option-item";
+
+          let prefixIcon = "";
+          if (saved) {
+            item.classList.add("disabled");
+            if (idx === q.correct) {
+              item.classList.add("correct");
+              prefixIcon = "✅ ";
+            } else if (idx === saved.selectedOption && !saved.isCorrect) {
+              item.classList.add("wrong");
+              prefixIcon = "❌ ";
+            }
+          }
+
+          item.innerHTML = `
+            <span class="option-text">${prefixIcon}${escapeHtml(optText)}</span>
+            <span class="option-num">${idx + 1}</span>
+          `;
+
+          if (!saved) {
+            item.onclick = () => selectMcqOption(idx);
+          }
+          mcqDiv.appendChild(item);
+        });
+
+        if (saved) {
+          showFeedback(saved.isCorrect, q.explanation, null);
+        }
+      } else {
+        mcqDiv.style.display = "none";
+        codeDiv.style.display = "block";
+        const editor = document.getElementById("code-input");
+        editor.value = saved ? saved.userCode : (q.starterCode || "");
+
+        if (saved) {
+          showFeedback(saved.isCorrect, q.explanation, q.modelCode);
+        }
+      }
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").disabled = currentIndex === filteredQuestions.length - 1;
+      renderIndexGrid();
+    }
+
+    function selectMcqOption(selectedIdx) {
+      const q = filteredQuestions[currentIndex];
+      const isCorrect = selectedIdx === q.correct;
+      userAnswers[q.id] = { isCorrect, selectedOption: selectedIdx };
+      renderQuestion();
+      updateStatsBar();
+    }
+
+    function executeJsSafely(code) {
+      const logs = [];
+      const customConsole = {
+        log: (...args) => {
+          logs.push(args.map(a => (typeof a === "object" ? JSON.stringify(a) : String(a))).join(" "));
+        }
+      };
+      try {
+        const fn = new Function("console", code);
+        fn(customConsole);
+        return { error: null, output: logs.join("\n").trim() };
+      } catch (err) {
+        return { error: err.message, output: "" };
+      }
+    }
+
+    function runUserCode() {
+      const code = document.getElementById("code-input").value;
+      const consoleOut = document.getElementById("console-output");
+      consoleOut.style.display = "block";
+      const res = executeJsSafely(code);
+      if (res.error) {
+        consoleOut.style.color = "#f87171";
+        consoleOut.textContent = "Error: " + res.error;
+      } else {
+        consoleOut.style.color = "#4ade80";
+        consoleOut.textContent = "وحدة الناتج:\n" + (res.output !== "" ? res.output : "(لا توجد مخرجات مطبوعة)");
+      }
+    }
+
+    function clearCodeEditor() {
+      const q = filteredQuestions[currentIndex];
+      document.getElementById("code-input").value = q.starterCode || "";
+      document.getElementById("console-output").style.display = "none";
+    }
+
+    function checkCodeAnswer() {
+      const q = filteredQuestions[currentIndex];
+      const userCode = document.getElementById("code-input").value.trim();
+      const res = executeJsSafely(userCode);
+
+      let patternsOk = true;
+      if (q.requiredPatterns) {
+        patternsOk = q.requiredPatterns.every(pat => userCode.includes(pat));
+      }
+
+      const outputOk = !res.error && res.output === String(q.expectedOutput).trim();
+      const isCorrect = patternsOk && outputOk;
+
+      userAnswers[q.id] = { isCorrect, userCode };
+      runUserCode();
+      showFeedback(isCorrect, q.explanation, q.modelCode);
+      renderIndexGrid();
+      updateStatsBar();
+    }
+
+    function showFeedback(isCorrect, explanation, modelCode) {
+      const fbBox = document.getElementById("feedback-box");
+      const fbTitle = document.getElementById("feedback-title");
+      const fbDesc = document.getElementById("feedback-desc");
+      const modelCodeBox = document.getElementById("model-code");
+
+      fbBox.style.display = "block";
+      fbBox.className = "feedback-box " + (isCorrect ? "ok" : "err");
+      fbTitle.textContent = isCorrect ? "✅ إجابة صحيحة! أحسنت" : "❌ إجابة غير صحيحة";
+      fbDesc.innerHTML = `<strong>الشرح:</strong> ${escapeHtml(explanation)}`;
+
+      if (modelCode) {
+        modelCodeBox.style.display = "block";
+        modelCodeBox.textContent = "// كود الإجابة النموذجي:\n" + modelCode;
+      } else {
+        modelCodeBox.style.display = "none";
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function renderIndexGrid() {
+      const grid = document.getElementById("index-grid");
+      document.getElementById("index-badge").textContent = `${filteredQuestions.length} سؤال`;
+      grid.innerHTML = "";
+      filteredQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "idx-btn";
+        if (idx === currentIndex) btn.classList.add("current");
+        if (userAnswers[q.id]) {
+          btn.classList.add(userAnswers[q.id].isCorrect ? "done-ok" : "done-err");
+        }
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    // ================= MODE SWITCH & TOFAS EXAM =================
+    function switchMode(mode) {
+      const pBtn = document.getElementById("btn-mode-practice");
+      const eBtn = document.getElementById("btn-mode-exam");
+      const pControls = document.getElementById("practice-controls");
+      const pView = document.getElementById("practice-view");
+      const eView = document.getElementById("exam-view");
+
+      if (mode === "practice") {
+        clearInterval(examTimerInterval);
+        pBtn.classList.add("active");
+        eBtn.classList.remove("active");
+        pControls.style.display = "block";
+        pView.style.display = "block";
+        eView.style.display = "none";
+      } else {
+        eBtn.classList.add("active");
+        pBtn.classList.remove("active");
+        pControls.style.display = "none";
+        pView.style.display = "none";
+        eView.style.display = "block";
+        document.getElementById("exam-intro-card").style.display = "block";
+        document.getElementById("exam-active-card").style.display = "none";
+        document.getElementById("exam-result-card").style.display = "none";
+      }
+    }
+
+    function startTofasExam() {
+      const mcqPool = QUESTIONS.filter(q => q.type === "mcq");
+      const shuffled = [...mcqPool].sort(() => Math.random() - 0.5);
+      examQuestions = shuffled.slice(0, 20);
+      examAnswers = {};
+      examCurrentIdx = 0;
+      examSecondsLeft = 40 * 60;
+
+      document.getElementById("exam-intro-card").style.display = "none";
+      document.getElementById("exam-result-card").style.display = "none";
+      document.getElementById("exam-active-card").style.display = "block";
+
+      clearInterval(examTimerInterval);
+      updateExamTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        examSecondsLeft--;
+        updateExamTimerDisplay();
+        if (examSecondsLeft <= 0) {
+          clearInterval(examTimerInterval);
+          submitTofasExam();
+        }
+      }, 1000);
+
+      renderExamQuestion();
+      showToast("بدأ الامتحان وتم توليد 20 سؤالاً عشوائياً جديداً");
+    }
+
+    function updateExamTimerDisplay() {
+      const mins = Math.floor(examSecondsLeft / 60);
+      const secs = examSecondsLeft % 60;
+      document.getElementById("exam-timer").textContent =
+        `40:00 / ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function renderExamQuestion() {
+      const q = examQuestions[examCurrentIdx];
+      document.getElementById("exam-top-counter").textContent = `20 / ${examCurrentIdx + 1}`;
+      document.getElementById("ex-topic").textContent = q.topic;
+      document.getElementById("ex-counter").textContent = `سؤال ${examCurrentIdx + 1} من 20`;
+      document.getElementById("ex-prompt").textContent = q.prompt;
+
+      const exCode = document.getElementById("ex-code");
+      if (q.code) {
+        exCode.style.display = "block";
+        exCode.textContent = q.code;
+      } else {
+        exCode.style.display = "none";
+      }
+
+      const optsDiv = document.getElementById("ex-options");
+      optsDiv.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const item = document.createElement("div");
+        item.className = "option-item";
+        if (examAnswers[examCurrentIdx] === idx) {
+          item.classList.add("selected");
+        }
+        item.innerHTML = `
+          <span class="option-text">${escapeHtml(optText)}</span>
+          <span class="option-num">${idx + 1}</span>
+        `;
+        item.onclick = () => {
+          examAnswers[examCurrentIdx] = idx;
+          renderExamQuestion();
+        };
+        optsDiv.appendChild(item);
+      });
+
+      document.getElementById("ex-prev").disabled = examCurrentIdx === 0;
+      document.getElementById("ex-next").disabled = examCurrentIdx === examQuestions.length - 1;
+      renderExamIndex();
+    }
+
+    function examPrev() {
+      if (examCurrentIdx > 0) {
+        examCurrentIdx--;
+        renderExamQuestion();
+      }
+    }
+
+    function examNext() {
+      if (examCurrentIdx < examQuestions.length - 1) {
+        examCurrentIdx++;
+        renderExamQuestion();
+      }
+    }
+
+    function renderExamIndex() {
+      const grid = document.getElementById("ex-index-grid");
+      grid.innerHTML = "";
+      examQuestions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "idx-btn";
+        if (idx === examCurrentIdx) btn.classList.add("current");
+        if (examAnswers[idx] !== undefined) btn.classList.add("done-ok");
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          examCurrentIdx = idx;
+          renderExamQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function openConfirmModal() {
+      const answeredCount = Object.keys(examAnswers).length;
+      const unanswered = examQuestions.length - answeredCount;
+      document.getElementById("unanswered-warn").textContent =
+        `عدد الأسئلة التي لم يتم الإجابة عليها: ${unanswered} من 20`;
+      document.getElementById("confirm-modal").style.display = "flex";
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").style.display = "none";
+    }
+
+    function submitTofasExam() {
+      closeConfirmModal();
+      clearInterval(examTimerInterval);
+      document.getElementById("exam-active-card").style.display = "none";
+      document.getElementById("exam-result-card").style.display = "block";
+
+      let correctCount = 0;
+      const answeredCount = Object.keys(examAnswers).length;
+      const unansweredCount = examQuestions.length - answeredCount;
+      const reviewList = document.getElementById("ex-review-list");
+      reviewList.innerHTML = "";
+
+      examQuestions.forEach((q, idx) => {
+        const userChoice = examAnswers[idx];
+        const isOk = userChoice === q.correct;
+        if (isOk) correctCount++;
+
+        const div = document.createElement("div");
+        div.className = "review-item " + (isOk ? "r-ok" : "r-err");
+        const userText = userChoice !== undefined ? q.options[userChoice] : "لم تتم الإجابة";
+        div.innerHTML = `
+          <div style="font-weight:800; margin-bottom:6px;">
+            ${isOk ? "✅" : "❌"} السؤال ${idx + 1} (${escapeHtml(q.topic)}): ${escapeHtml(q.prompt)}
+          </div>
+          ${q.code ? `<pre class="code-display" style="margin:8px 0; padding:10px;">${escapeHtml(q.code)}</pre>` : ""}
+          <div style="font-size:0.92rem;"><strong>إجابتك:</strong> <span dir="ltr">${escapeHtml(userText)}</span></div>
+          <div style="font-size:0.92rem; color:#15803d;"><strong>الإجابة الصحيحة:</strong> <span dir="ltr">${escapeHtml(q.options[q.correct])}</span></div>
+          <div style="font-size:0.88rem; color:#475569; margin-top:4px;"><strong>الشرح:</strong> ${escapeHtml(q.explanation)}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+
+      const pct = Math.round((correctCount / examQuestions.length) * 100);
+      document.getElementById("res-pct").textContent = `${pct}%`;
+      document.getElementById("res-correct").textContent = `20 / ${correctCount}`;
+      document.getElementById("res-answered").textContent = `20 / ${answeredCount}`;
+      document.getElementById("res-unanswered").textContent = `${unansweredCount}`;
+      showToast("تم إنهاء الامتحان بنجاح");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
